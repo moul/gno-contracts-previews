@@ -1,0 +1,49 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/demo/render/v1",
+    "gno.land/r/moul/releases/v0",
+    "gno.land/p/moul/releases/v0"
+  ],
+  "paths": [
+    "gno.land/r/moul/demo/render/v1",
+    "gno.land/r/moul/releases/v0",
+    "gno.land/p/moul/releases/v0"
+  ],
+  "changed_files": {
+    "gno.land/p/moul/releases/v0": [
+      "policy.gno",
+      "project.gno",
+      "release.gno",
+      "render.gno",
+      "status.gno"
+    ],
+    "gno.land/r/moul/demo/render/v1": [
+      "contract.gno"
+    ],
+    "gno.land/r/moul/releases/v0": [
+      "releases.gno",
+      "render.gno",
+      "seed.gno"
+    ]
+  },
+  "new": [
+    "gno.land/p/moul/releases/v0",
+    "gno.land/r/moul/releases/v0"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/demo/render/v1",
+      "before": "_shots/r-moul-demo-render-v1-67c6a4af-before.png",
+      "after": "_shots/r-moul-demo-render-v1-67c6a4af-after.png",
+      "url": "r/moul/demo/render/v1/"
+    },
+    {
+      "pkg": "gno.land/r/moul/releases/v0",
+      "after": "_shots/r-moul-releases-v0-08b96798-after.png",
+      "url": "r/moul/releases/v0/",
+      "new": true
+    }
+  ],
+  "pages": 35
+}
