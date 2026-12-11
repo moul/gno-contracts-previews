@@ -1,0 +1,37 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/advent/v1",
+    "gno.land/r/moul/wrapping/v0"
+  ],
+  "paths": [
+    "gno.land/r/moul/advent/v1",
+    "gno.land/r/moul/wrapping/v0"
+  ],
+  "changed_files": {
+    "gno.land/r/moul/advent/v1": [
+      "advent.gno"
+    ],
+    "gno.land/r/moul/wrapping/v0": [
+      "wrapping.gno"
+    ]
+  },
+  "new": [
+    "gno.land/r/moul/wrapping/v0"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/advent/v1",
+      "before": "_shots/r-moul-advent-v1-2e8ead0f-before.png",
+      "after": "_shots/r-moul-advent-v1-2e8ead0f-after.png",
+      "url": "r/moul/advent/v1/"
+    },
+    {
+      "pkg": "gno.land/r/moul/wrapping/v0",
+      "after": "_shots/r-moul-wrapping-v0-ef05b97c-after.png",
+      "url": "r/moul/wrapping/v0/",
+      "new": true
+    }
+  ],
+  "pages": 14
+}
