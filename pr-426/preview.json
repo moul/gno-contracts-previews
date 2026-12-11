@@ -1,0 +1,18 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/advent/v2"
+  ],
+  "paths": [
+    "gno.land/r/moul/advent/v2"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/advent/v2",
+      "before": "_shots/r-moul-advent-v2-e5b8c43a-before.png",
+      "after": "_shots/r-moul-advent-v2-e5b8c43a-after.png",
+      "url": "r/moul/advent/v2/"
+    }
+  ],
+  "pages": 7
+}
