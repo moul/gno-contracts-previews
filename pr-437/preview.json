@@ -1,0 +1,39 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/x/perpdemo/v0",
+    "gno.land/p/moul/x/perp/v0"
+  ],
+  "paths": [
+    "gno.land/r/moul/x/perpdemo/v0",
+    "gno.land/p/moul/x/perp/v0"
+  ],
+  "changed_files": {
+    "gno.land/p/moul/x/perp/v0": [
+      "market.gno",
+      "perp.gno"
+    ],
+    "gno.land/r/moul/x/perpdemo/v0": [
+      "perpdemo.gno"
+    ]
+  },
+  "new": [
+    "gno.land/p/moul/x/perp/v0",
+    "gno.land/r/moul/x/perpdemo/v0"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/x/perpdemo/v0",
+      "after": "_shots/r-moul-x-perpdemo-v0-d1cb50f3-after.png",
+      "url": "r/moul/x/perpdemo/v0/",
+      "new": true
+    },
+    {
+      "pkg": "gno.land/p/moul/x/perp/v0",
+      "after": "_shots/p-moul-x-perp-v0-af7556da-after.png",
+      "url": "p/moul/x/perp/v0/",
+      "new": true
+    }
+  ],
+  "pages": 16
+}

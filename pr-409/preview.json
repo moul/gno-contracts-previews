@@ -1,0 +1,183 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/forge/v0",
+    "gno.land/r/moul/gns/v0",
+    "gno.land/r/moul/x/across/v0",
+    "gno.land/r/moul/x/daily/collatz/v1",
+    "gno.land/r/moul/x/daily/cowsaydemo/v1",
+    "gno.land/r/moul/x/daily/pullpaymentdemo/v1",
+    "gno.land/r/moul/x/daily/quizstreak/v1",
+    "gno.land/r/moul/x/daily/ratelimitdemo/v1",
+    "gno.land/r/moul/x/daily/toposortdemo/v1",
+    "gno.land/r/moul/x/games/lastwords/v0",
+    "gno.land/r/moul/x/plan9/dev/v2",
+    "gno.land/r/moul/x/plan9/ns/v2",
+    "gno.land/r/moul/x/social/patron/v0",
+    "gno.land/r/moul/x/social/vouch/v1",
+    "gno.land/p/moul/forge/v2",
+    "gno.land/p/moul/x/daily/ahocorasick/v0",
+    "gno.land/p/moul/x/daily/cowsay/v1",
+    "gno.land/p/moul/x/daily/huffman/v0",
+    "gno.land/p/moul/x/daily/pullpayment/v1",
+    "gno.land/p/moul/x/daily/ratelimit/v1",
+    "gno.land/p/moul/x/daily/toposort/v1",
+    "gno.land/p/moul/x/plan9/memfs/v1",
+    "gno.land/p/moul/x/plan9/ns/v1",
+    "gno.land/p/moul/x/plan9/rc/v1",
+    "gno.land/p/moul/x/social/patron/v1",
+    "gno.land/p/moul/x/social/vouch/v1"
+  ],
+  "dependents": [
+    "gno.land/r/moul/x/daily/ahocorasickdemo/v0",
+    "gno.land/r/moul/x/daily/huffmandemo/v0"
+  ],
+  "paths": [
+    "gno.land/r/moul/forge/v0",
+    "gno.land/r/moul/gns/v0",
+    "gno.land/r/moul/x/across/v0",
+    "gno.land/r/moul/x/daily/collatz/v1",
+    "gno.land/r/moul/x/daily/cowsaydemo/v1",
+    "gno.land/r/moul/x/daily/pullpaymentdemo/v1",
+    "gno.land/r/moul/x/daily/quizstreak/v1",
+    "gno.land/r/moul/x/daily/ratelimitdemo/v1",
+    "gno.land/r/moul/x/daily/toposortdemo/v1",
+    "gno.land/r/moul/x/games/lastwords/v0",
+    "gno.land/r/moul/x/plan9/dev/v2",
+    "gno.land/r/moul/x/plan9/ns/v2",
+    "gno.land/r/moul/x/social/patron/v0",
+    "gno.land/r/moul/x/social/vouch/v1",
+    "gno.land/p/moul/forge/v2",
+    "gno.land/p/moul/x/daily/ahocorasick/v0",
+    "gno.land/p/moul/x/daily/cowsay/v1",
+    "gno.land/p/moul/x/daily/huffman/v0",
+    "gno.land/p/moul/x/daily/pullpayment/v1",
+    "gno.land/p/moul/x/daily/ratelimit/v1",
+    "gno.land/p/moul/x/daily/toposort/v1",
+    "gno.land/p/moul/x/plan9/memfs/v1",
+    "gno.land/p/moul/x/plan9/ns/v1",
+    "gno.land/p/moul/x/plan9/rc/v1",
+    "gno.land/p/moul/x/social/patron/v1"
+  ],
+  "dropped": 3,
+  "changed_files": {
+    "gno.land/p/moul/forge/v2": [
+      "change.gno",
+      "forge.gno",
+      "ref.gno"
+    ],
+    "gno.land/p/moul/x/daily/ahocorasick/v0": [
+      "ahocorasick.gno"
+    ],
+    "gno.land/p/moul/x/daily/cowsay/v1": [
+      "cowsay.gno"
+    ],
+    "gno.land/p/moul/x/daily/huffman/v0": [
+      "huffman.gno"
+    ],
+    "gno.land/p/moul/x/daily/pullpayment/v1": [
+      "pullpayment.gno"
+    ],
+    "gno.land/p/moul/x/daily/ratelimit/v1": [
+      "ratelimit.gno"
+    ],
+    "gno.land/p/moul/x/daily/toposort/v1": [
+      "toposort.gno"
+    ],
+    "gno.land/p/moul/x/plan9/memfs/v1": [
+      "memfs.gno"
+    ],
+    "gno.land/p/moul/x/plan9/ns/v1": [
+      "ns.gno"
+    ],
+    "gno.land/p/moul/x/plan9/rc/v1": [
+      "rc.gno"
+    ],
+    "gno.land/p/moul/x/social/patron/v1": [
+      "patron.gno"
+    ],
+    "gno.land/p/moul/x/social/vouch/v1": [
+      "vouch.gno"
+    ],
+    "gno.land/r/moul/forge/v0": [
+      "forge.gno",
+      "render.gno"
+    ],
+    "gno.land/r/moul/gns/v0": [
+      "gns.gno"
+    ],
+    "gno.land/r/moul/x/across/v0": [
+      "across.gno"
+    ],
+    "gno.land/r/moul/x/daily/collatz/v1": [
+      "collatz.gno"
+    ],
+    "gno.land/r/moul/x/daily/cowsaydemo/v1": [
+      "cowsaydemo.gno"
+    ],
+    "gno.land/r/moul/x/daily/pullpaymentdemo/v1": [
+      "pullpaymentdemo.gno"
+    ],
+    "gno.land/r/moul/x/daily/quizstreak/v1": [
+      "quizstreak.gno"
+    ],
+    "gno.land/r/moul/x/daily/ratelimitdemo/v1": [
+      "ratelimitdemo.gno"
+    ],
+    "gno.land/r/moul/x/daily/toposortdemo/v1": [
+      "toposortdemo.gno"
+    ],
+    "gno.land/r/moul/x/games/lastwords/v0": [
+      "lastwords.gno"
+    ],
+    "gno.land/r/moul/x/plan9/dev/v2": [
+      "dev.gno"
+    ],
+    "gno.land/r/moul/x/plan9/ns/v2": [
+      "ns.gno"
+    ],
+    "gno.land/r/moul/x/social/patron/v0": [
+      "patron.gno",
+      "render.gno"
+    ],
+    "gno.land/r/moul/x/social/vouch/v1": [
+      "render.gno",
+      "vouch.gno"
+    ]
+  },
+  "new": [
+    "gno.land/p/moul/forge/v2",
+    "gno.land/p/moul/x/daily/cowsay/v1",
+    "gno.land/p/moul/x/daily/pullpayment/v1",
+    "gno.land/p/moul/x/daily/ratelimit/v1",
+    "gno.land/p/moul/x/daily/toposort/v1",
+    "gno.land/p/moul/x/plan9/memfs/v1",
+    "gno.land/p/moul/x/plan9/ns/v1",
+    "gno.land/p/moul/x/plan9/rc/v1",
+    "gno.land/p/moul/x/social/patron/v1",
+    "gno.land/p/moul/x/social/vouch/v1",
+    "gno.land/r/moul/x/daily/cowsaydemo/v1",
+    "gno.land/r/moul/x/daily/pullpaymentdemo/v1",
+    "gno.land/r/moul/x/daily/quizstreak/v1",
+    "gno.land/r/moul/x/daily/ratelimitdemo/v1",
+    "gno.land/r/moul/x/daily/toposortdemo/v1",
+    "gno.land/r/moul/x/plan9/dev/v2",
+    "gno.land/r/moul/x/plan9/ns/v2",
+    "gno.land/r/moul/x/social/vouch/v1"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/forge/v0",
+      "before": "_shots/r-moul-forge-v0-f4f7d422-before.png",
+      "after": "_shots/r-moul-forge-v0-f4f7d422-after.png",
+      "url": "r/moul/forge/v0/"
+    },
+    {
+      "pkg": "gno.land/r/moul/gns/v0",
+      "before": "_shots/r-moul-gns-v0-5b393bb0-before.png",
+      "after": "_shots/r-moul-gns-v0-5b393bb0-after.png",
+      "url": "r/moul/gns/v0/"
+    }
+  ],
+  "pages": 157
+}
