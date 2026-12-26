@@ -1,0 +1,38 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/trm/v0",
+    "gno.land/p/moul/trm/v0"
+  ],
+  "paths": [
+    "gno.land/r/moul/trm/v0",
+    "gno.land/p/moul/trm/v0"
+  ],
+  "changed_files": {
+    "gno.land/p/moul/trm/v0": [
+      "trm.gno"
+    ],
+    "gno.land/r/moul/trm/v0": [
+      "trm.gno"
+    ]
+  },
+  "new": [
+    "gno.land/p/moul/trm/v0",
+    "gno.land/r/moul/trm/v0"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/trm/v0",
+      "after": "_shots/r-moul-trm-v0-a2dacca9-after.png",
+      "url": "r/moul/trm/v0/",
+      "new": true
+    },
+    {
+      "pkg": "gno.land/p/moul/trm/v0",
+      "after": "_shots/p-moul-trm-v0-4536b19d-after.png",
+      "url": "p/moul/trm/v0/",
+      "new": true
+    }
+  ],
+  "pages": 13
+}
