@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>affinity/v0 · package by moul - gno.land</title>
+
+  
+  
+
+  
+  <link rel="preload" href="../../../../../../public/fonts/intervar/Intervar.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../../../../../public/fonts/roboto/roboto-mono-normal.woff2" as="font" type="font/woff2"
+    crossorigin />
+
+  
+  
+  <meta name="description" content="Explore realms and packages on gno.land, the network for Gno smart contracts." />
+  
+
+  
+  
+
+  
+  
+  <meta property="og:site_name" content="gno.land" />
+  
+  <meta property="og:title" content="affinity/v0 · package by moul - gno.land" />
+  
+  <meta property="og:description" content="Explore realms and packages on gno.land, the network for Gno smart contracts." />
+  
+  
+  
+  <meta property="og:type" content="website" />
+
+  
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="affinity/v0 · package by moul - gno.land" />
+  
+  <meta name="twitter:description" content="Explore realms and packages on gno.land, the network for Gno smart contracts." />
+  
+  
+
+  
+  <link rel="icon" href="../../../../../../public/favicon.ico?v=142c8c6b910f" type="image/x-icon" />
+
+  
+  
+  <meta name="robots" content="noindex, nofollow">
+  
+
+  
+  <link rel="stylesheet" href="../../../../../../public/_chroma/style.css?v=142c8c6b910f" />
+
+  
+  <link rel="stylesheet" href="../../../../../../public/main.css?v=142c8c6b910f" />
+
+  
+  <meta name="gnoconnect:rpc" content="tcp://127.0.0.1:18899" />
+  <meta name="gnoconnect:chainid" content="dev" />
+</head>
+<body>
+  
+  <a href="#main-content" class="u-skip-link">Skip to content</a>
+  
+<svg xmlns="http://www.w3.org/2000/svg" class="u-sr-only">
+  <symbol id="ico-search" viewBox="0 0 14 14">
+    <title>Search</title>
+    <path
+      d="M12.8224 13.0005L9.4137 9.53585M9.4137 9.53585C10.3363 8.59814 10.8546 7.32632 10.8546 6.00019C10.8546 4.67406 10.3363 3.40224 9.4137 2.46452C8.49112 1.5268 7.23983 1 5.9351 1C4.63038 1 3.37909 1.5268 2.45651 2.46452C1.53393 3.40224 1.01562 4.67406 1.01562 6.00019C1.01563 7.32632 1.53393 8.59814 2.45651 9.53585C3.37909 10.4736 4.63038 11.0004 5.9351 11.0004C7.23983 11.0004 8.49112 10.4736 9.4137 9.53585Z"
+      stroke="currentColor" fill="transparent" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="ico-cross" viewBox="0 0 12 12">
+    <path d="M2 10L10 2M2 2L10 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"
+      stroke-linejoin="round" />
+  </symbol>
+  
+  
+  <symbol id="ico-code" viewBox="0 0 24 24" fill="currentColor">
+    <title>Source</title>
+    <path
+      d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
+  </symbol>
+  <symbol id="ico-content" viewBox="0 0 24 24">
+    <title>Content</title>
+    <path d="M20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4
+      2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22ZM19
+      20V4H5V20H19ZM8 7H16V9H8V7ZM8 11H16V13H8V11ZM8 15H13V17H8V15Z" fill="currentColor" />
+  </symbol>
+  
+  
+  
+  
+  <symbol id="ico-file" viewBox="0 0 24 24" fill="currentColor">
+    <title>File</title>
+    <path
+      d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9Z" />
+  </symbol>
+  
+  <symbol id="ico-ddl" viewBox="0 0 14 15">
+    <title>Download</title>
+    <path
+      d="M1.75 10.125V11.4375C1.75 11.7856 1.88828 12.1194 2.13442 12.3656C2.38056 12.6117 2.7144 12.75 3.0625 12.75H10.9375C11.2856 12.75 11.6194 12.6117 11.8656 12.3656C12.1117 12.1194 12.25 11.7856 12.25 11.4375V10.125M9.625 7.5L7 10.125M7 10.125L4.375 7.5M7 10.125V2.25"
+      stroke="currentColor" fill="transparent" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="ico-copy" viewBox="0 0 24 24" fill="currentColor">
+    <title>Copy</title>
+    <path
+      d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z" />
+  </symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" stroke-width="2"
+      stroke="currentColor" fill="transparent" />
+  </symbol>
+  <symbol id="ico-arrow-down" viewBox="0 0 24 24">
+    <path id="Vector" d="M19.92 8.94995L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.94995"
+      stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"
+      fill="transparent" />
+  </symbol>
+  <symbol id="ico-rpc" viewBox="0 0 24 24" fill="none">
+    <path d="M17.15 13.8201L14.11 16.86" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M6.84998 13.8201H17.15" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M6.84998 10.18L9.88998 7.14001" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M17.15 10.1799H6.84998" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="ico-chain" viewBox="0 0 24 24" fill="none">
+    <path
+      d="M7.93997 14.51C7.31997 14.28 6.76997 13.83 6.41997 13.19C5.61997 11.73 6.10997 9.83001 7.52997 8.95001L9.86996 7.5C11.28 6.62 13.1 7.09999 13.9 8.54999C14.7 10.01 14.21 11.91 12.79 12.79L12.48 13.01"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      d="M16.11 9.44995C16.73 9.67995 17.28 10.1299 17.63 10.7699C18.43 12.2299 17.94 14.1299 16.52 15.0099L14.1799 16.4599C12.7699 17.3399 10.9499 16.8599 10.1499 15.4099C9.34995 13.9499 9.83995 12.05 11.2599 11.17L11.57 10.95"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="ico-sun" viewBox="0 0 24 24" fill="none">
+    <path
+      d="M12 3V4.5M12 19.5V21M4.5 12H3M21 12H19.5M17.677 17.677L16.596 16.596M7.404 7.404L6.323 6.323M17.677 6.323L16.596 7.404M7.404 16.596L6.323 17.677M12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5 9.51472 14.4853 7.5 12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5Z"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="ico-moon" viewBox="0 0 24 24" fill="none">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" fill="transparent" />
+  </symbol>
+  <symbol id="ico-system" viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+    <path d="M12 3v18" stroke="currentColor" stroke-width="1.5" />
+    <path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" />
+  </symbol>
+  <symbol id="ico-earth" viewBox="0 0 24 24" fill="none">
+    <path
+      d="M12 21.0046C16.1926 21.0046 19.7156 18.1379 20.7157 14.2576M12 21.0046C7.80742 21.0046 4.28442 18.1379 3.2843 14.2576M12 21.0046C14.4853 21.0046 16.5 16.9752 16.5 12.0046C16.5 7.03408 14.4853 3.00464 12 3.00464M12 21.0046C9.51472 21.0046 7.5 16.9752 7.5 12.0046C7.5 7.03408 9.51472 3.00464 12 3.00464M12 3.00464C15.3652 3.00464 18.299 4.85158 19.8431 7.58709M12 3.00464C8.63481 3.00464 5.70099 4.85158 4.15692 7.58709M19.8431 7.58709C17.7397 9.40503 14.9983 10.5046 12 10.5046C9.00172 10.5046 6.26027 9.40503 4.15692 7.58709M19.8431 7.58709C20.5797 8.89207 21 10.3993 21 12.0046C21 12.7826 20.9013 13.5376 20.7157 14.2576M20.7157 14.2576C18.1334 15.6894 15.1619 16.5046 12 16.5046C8.8381 16.5046 5.86662 15.6894 3.2843 14.2576M3.2843 14.2576C3.09871 13.5376 3 12.7826 3 12.0046C3 10.3993 3.42032 8.89207 4.15692 7.58709"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+  
+  
+  
+  <symbol id="ico-arrow" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" stroke-width="2" stroke="currentColor"
+      fill="transparent" />
+  </symbol>
+  <symbol id="ico-arrow-left" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6" stroke-width="2" stroke="currentColor"
+      fill="transparent" />
+  </symbol>
+  <symbol id="ico-arrow-right" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" stroke-width="2" stroke="currentColor"
+      fill="transparent" />
+  </symbol>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <symbol id="ico-list" viewBox="0 0 24 24" fill="currentColor">
+    <path
+      d="M8 4H21V6H8V4ZM4.5 6.5C3.67157 6.5 3 5.82843 3 5C3 4.17157 3.67157 3.5 4.5 3.5C5.32843 3.5 6 4.17157 6 5C6 5.82843 5.32843 6.5 4.5 6.5ZM4.5 13.5C3.67157 13.5 3 12.8284 3 12C3 11.1716 3.67157 10.5 4.5 10.5C5.32843 10.5 6 11.1716 6 12C6 12.8284 5.32843 13.5 4.5 13.5ZM4.5 20.4C3.67157 20.4 3 19.7284 3 18.9C3 18.0716 3.67157 17.4 4.5 17.4C5.32843 17.4 6 18.0716 6 18.9C6 19.7284 5.32843 20.4 4.5 20.4ZM8 11H21V13H8V11ZM8 18H21V20H8V18Z" />
+  </symbol>
+  
+  
+  
+  
+  
+  
+  
+  <symbol id="ico-realm" viewBox="0 0 24 24" fill="currentColor">
+    <path
+      d="M20 22.7002V24H4V22.7002H20ZM22.7002 20V4C22.7002 2.50883 21.4912 1.2998 20 1.2998H4C2.50883 1.2998 1.2998 2.50883 1.2998 4V20C1.2998 21.4912 2.50883 22.7002 4 22.7002V24L3.79395 23.9951C1.7488 23.8913 0.108652 22.2512 0.00488281 20.2061L0 20V4C2.49645e-07 1.85996 1.68056 0.112115 3.79395 0.00488281L4 0H20L20.2061 0.00488281C22.3194 0.112115 24 1.85996 24 4V20L23.9951 20.2061C23.8913 22.2512 22.2512 23.8913 20.2061 23.9951L20 24V22.7002C21.4912 22.7002 22.7002 21.4912 22.7002 20Z" />
+    <path d="M14.4375 17.9766H13.1406L17.8906 5.625H19.1797L14.4375 17.9766Z" />
+    <path
+      d="M9.89844 8.39062C10.1641 8.39062 10.4401 8.40885 10.7266 8.44531C11.0182 8.48177 11.237 8.53125 11.3828 8.59375L11.1875 10.0078C10.9062 9.94531 10.638 9.90104 10.3828 9.875C10.1328 9.84375 9.86979 9.82812 9.59375 9.82812C9.23958 9.82812 8.91927 9.8724 8.63281 9.96094C8.34635 10.0443 8.09635 10.1693 7.88281 10.3359C7.6901 10.4818 7.52083 10.6615 7.375 10.875C7.23438 11.0833 7.11719 11.3177 7.02344 11.5781V17H5.57031V8.54688H6.94531L7.00781 9.67969L7.01562 9.89062C7.35938 9.42708 7.77083 9.0625 8.25 8.79688C8.73438 8.52604 9.28385 8.39062 9.89844 8.39062Z" />
+  </symbol>
+  
+  
+  
+  
+  <symbol id="ico-user-link" viewBox="0 0 24 24" fill="currentColor">
+    <path
+      d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z" />
+  </symbol>
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+
+<header class="b-header">
+  <nav class="c-center c-view-grid" aria-label="Package navigation">
+    
+    <div class="main-nav ">
+      <a href="../../../../../../index.html" class="user-picture">
+        
+<svg class="b-gnome" viewBox="0 0 34 34" width="70" height="70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path
+    d="M24.3981 21.4357C24.3981 21.4353 24.3981 21.435 24.398 21.4346C24.2011 20.7261 23.7808 20.1025 23.2105 19.6262C22.9904 19.4419 22.7502 19.2674 22.4878 19.1049C22.2654 18.9665 21.9852 19.1704 22.0497 19.4212L22.2076 20.034C22.4077 20.8125 21.556 21.4439 20.8465 21.0437L18.9395 19.9685C17.6864 19.262 16.1452 19.262 14.892 19.9685L12.985 21.0437C12.2756 21.4439 11.4239 20.8114 11.624 20.034L11.7864 19.4037C11.8509 19.154 11.5718 18.9501 11.3494 19.0875C11.058 19.2663 10.7934 19.4604 10.5532 19.6643C9.99168 20.1419 9.60138 20.7831 9.41902 21.4897L9.41235 21.5158C8.94867 23.3216 9.66921 25.22 11.2237 26.2897L16.0385 29.6013C16.5655 29.9633 17.2672 29.9633 17.7942 29.6013L22.609 26.2897C24.1867 25.2048 24.905 23.2652 24.3982 21.4368C24.3982 21.4364 24.3981 21.4361 24.3981 21.4357V21.4357Z"
+    class="beard"></path>
+  <path
+    d="M24.1944 17.4535C23.9204 15.2083 23.0928 12.9603 22.0882 10.935C21.1893 9.12255 21.4167 6.906 22.8612 5.48951V5.48951C23.4216 4.93994 23.0246 4 22.2318 4H16.9011C16.4897 4 16.0772 4.17774 15.7992 4.53212C13.9222 6.92776 10.2472 12.1988 9.60562 17.4535C9.5478 17.9322 10.1205 18.2255 10.4874 17.905C11.7684 16.7862 13.7665 15.9858 16.9 15.9858C20.0335 15.9858 22.0306 16.7873 23.3126 17.905C23.6796 18.2255 24.2522 17.9311 24.1944 17.4535Z"
+    class="hat"></path>
+</svg>
+
+      </a>
+
+      <div class="b-main-navigation" data-controller="searchbar" data-searchbar-package-value="/p/moul/affinity/v0">
+        <div class="inner c-reel u-no-scrollbar">
+          
+          <form id="header-searchbar" class="searchbar" method="GET" action="/p/moul/affinity/v0$search"
+            role="search" data-action="submit->searchbar#searchUrl">
+            <label for="header-input-search" class="u-sr-only">
+              gno.land Search
+            </label>
+            <input id="header-input-search" name="q" data-searchbar-target="input"
+              type="text" value="/p/moul/affinity/v0" placeholder="Search realms, packages and users"
+              aria-keyshortcuts="/" role="combobox" aria-expanded="false" aria-controls="omnisearch-results"
+              aria-autocomplete="list" autocomplete="off"
+              data-action="input->searchbar#search" />
+            <kbd class="b-tag shortcut" aria-hidden="true">/</kbd>
+          </form>
+
+          
+<form method="GET" action="" class="b-breadcrumb">
+  <ol data-searchbar-target="breadcrumb">
+    
+    <li class="element">
+      <button type="button" class="kind-switch" popovertarget="kind-switch-menu"
+        aria-label="p: 8 matching realms, all in moul, all packages" title="8 matching realms">
+        p<svg aria-hidden="true" class="c-icon"><use href="#ico-arrow-down"></use></svg>
+      </button>
+    </li>
+    <li class="element">
+      <a href="../../../../../../p/moul/">
+        moul
+      </a>
+    </li>
+    <li class="element">
+      <a href="../../../../../../p/moul/affinity/">
+        affinity
+      </a>
+    </li>
+    <li class="element">
+      <a href="../../../../../../p/moul/affinity/v0/">
+        v0
+      </a>
+    </li>
+
+    
+
+    
+    
+
+    
+  </ol>
+  <div id="kind-switch-menu" popover class="b-popover b-kind-switch">
+    <a href="../../../../../../r/moul/affinity/" class="item item--primary">
+      <svg aria-hidden="true" class="c-icon"><use href="#ico-realm"></use></svg>
+      <span class="item-label">8 matching realms</span>
+      <span class="item-path">/<wbr>r/<wbr>moul/<wbr>affinity</span>
+    </a>
+    <a href="https://gno.land/u/moul" class="item item--inline">
+      <svg aria-hidden="true" class="c-icon"><use href="#ico-user-link"></use></svg>
+      <span class="item-label">All in moul</span>
+      <span class="item-path">/u/moul</span>
+    </a>
+    <hr>
+    <a href="https://gno.land/p/" class="item item--inline">
+      <svg aria-hidden="true" class="c-icon"><use href="#ico-list"></use></svg>
+      <span class="item-label">All packages</span>
+      <span class="item-path">/p/</span>
+    </a>
+  </div>
+  <button type="submit" class="u-sr-only">Update Breadcrumb</button>
+</form>
+
+        </div>
+
+        <div id="omnisearch-results" class="b-omnisearch" tabindex="-1" data-searchbar-target="results" role="listbox" aria-label="Search suggestions" hidden></div>
+
+        
+        <div class="searchbar-actions">
+          <button type="submit" form="header-searchbar" class="search-icon" aria-label="Search">
+            <svg aria-hidden="true">
+              <use href="#ico-search"></use>
+            </svg>
+          </button>
+          <label for="searchbar-server-popup-toggle" class="network-toggle" tabindex="0" role="button"
+            aria-controls="network-info-popup" data-controller="popup" data-action="keydown->popup#key">
+            <svg>
+              <title>Network Info</title>
+              <use href="#ico-earth"></use>
+            </svg>
+          </label>
+          
+        </div>
+
+        
+
+        <input type="checkbox" id="searchbar-server-popup-toggle" class="b-popup u-sr-only" tabindex="-1" aria-hidden="true" />
+        <label for="searchbar-server-popup-toggle" class="b-popup-bg"></label>
+
+        <div class="b-popup-dialog" id="network-info-popup" role="dialog" aria-labelledby="network-info-title" aria-modal="true">
+          <div class="inner">
+            <header>
+              <span id="network-info-title">Network Info</span>
+              <label for="searchbar-server-popup-toggle" tabindex="0" role="button" aria-label="Close popup"
+                data-controller="popup" data-action="keydown->popup#key">
+                <svg aria-hidden="true" class="c-icon">
+                  <title>Close Network Info</title>
+                  <use href="#ico-cross"></use>
+                </svg>
+              </label>
+            </header>
+            <div class="item">
+              <svg aria-hidden="true" class="c-icon">
+                <use href="#ico-chain"></use>
+              </svg>
+              <div class="item-content">
+                <span class="item-label">Chain ID</span>
+                <span class="item-value">dev</span>
+              </div>
+            </div>
+            <div class="item">
+              <svg aria-hidden="true" class="c-icon">
+                <use href="#ico-rpc"></use>
+              </svg>
+              <div class="item-content">
+                <span class="item-label">RPC Address</span>
+                <span class="item-value">tcp://127.0.0.1:18899</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="b-main-menu">
+      
+      <input id="header-input-devmode" type="checkbox" name="devmode" class="u-sr-only menu-toggle-input" checked />
+      <div role="menu" class="menu-dev">
+        
+<a href="../../../../../../p/moul/affinity/v0/" class="b-menu-link" role="menuitem" title="The realm&#39;s rendered page, or a package&#39;s file listing.">
+  <div class="link  link--icon">
+    
+    <svg>
+      <use href="#ico-content"></use>
+    </svg>
+    
+    <span class="link-label">Content</span>
+  </div>
+</a>
+
+<a href="../../../../../../p/moul/affinity/v0/_t/file-DESIGN.md-source-c9bdfbcb/" class="b-menu-link" role="menuitem" title="Browse the package source files.">
+  <div class="link  link--icon link--is-active u-text-stroke">
+    
+    <svg>
+      <use href="#ico-code"></use>
+    </svg>
+    
+    <span class="link-label">Source</span>
+  </div>
+</a>
+
+      </div>
+
+      
+    </div>
+  </nav>
+</header>
+<main class="is-dev-mode" >
+    <section class="c-center">
+      
+
+ 
+
+<aside class="b-sidebar sidebar">
+  <div>
+    <div class="inner u-no-scrollbar">
+      
+<label for="toc-expend" class="b-expend-btn">
+  Files
+  <input id="toc-expend" type="checkbox" class="u-sr-only" />
+  
+  <span class="wrapper-icon" aria-hidden="true">
+    <svg class="c-icon u-icon-static">
+      <use href="#ico-arrow-down"></use>
+    </svg>
+  </span>
+</label>
+
+      <nav aria-labelledby="rail-heading">
+        <h2 id="rail-heading" class="b-sidebar-heading">Files</h2>
+        
+<div class="b-source-toc c-stack">
+  
+  
+  <a class="c-with-icon" href="../../../../../../p/moul/affinity/v0/_t/source/#readme">
+    <svg class="c-icon">
+      <use href="#ico-file"></use>
+    </svg>
+    README.md
+  </a>
+  
+
+  
+  <ul class="b-toc">
+    
+    <li>
+      <a class="c-with-icon" href="../../../../../../p/moul/affinity/v0/_t/file-affinity.gno-source-2599ca31/">
+        <svg class="c-icon">
+          <use href="#ico-file"></use>
+        </svg>
+        affinity.gno
+      </a>
+    </li>
+    
+  </ul>
+
+  
+  
+
+  
+  
+
+  
+  
+  <div class="b-source-toc__section">
+    <h3>Configuration Files</h3>
+    <ul class="b-toc">
+      
+      <li>
+        <a class="c-with-icon" href="../../../../../../p/moul/affinity/v0/_t/file-gnomod.toml-source-95faab77/">
+          <svg class="c-icon">
+            <use href="#ico-file"></use>
+          </svg>
+          gnomod.toml
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+  
+</div>
+
+      </nav>
+    </div>
+  </div>
+</aside>
+ 
+
+
+<header id="main-content" tabindex="-1" class="b-content-header u-gap-0 u-mb-0 u-lg-mb-4">
+  <h1 class="title b-content-h1">
+    <a href="../../../../../../p/moul/affinity/v0/_t/source/" class="b-content-h1__back" title="Back to overview" aria-label="Back to overview">
+      <svg class="c-icon"><use href="#ico-arrow-left"></use></svg>
+    </a>
+    DESIGN.md
+  </h1>
+  <div class="header-info">
+    <span>50.94 Kb · 746 lines</span>
+    <div class="b-btns">
+      <button data-controller="copy" data-copy-remote-value="source-code" data-action="click->copy#copy"
+        class="b-inline-btn c-with-icon">
+        
+<svg class="c-icon">
+  <use href="#ico-copy" data-copy-target="icon"></use>
+  <use href="#ico-check" class="u-hidden u-color-valid" data-copy-target="icon"></use>
+</svg>
+
+        <span>Copy</span>
+      </button>
+      <a href="https://gno.land/p/moul/affinity/v0$download&amp;file=DESIGN.md" class="b-inline-btn c-with-icon" download="DESIGN.md">
+        <svg class="c-icon">
+          <use href="#ico-ddl"></use>
+        </svg>
+        <span>Download</span>
+      </a>
+      
+    </div>
+  </div>
+</header>
+
+
+
+<md-renderer class="c-source-view" data-controller="tooltip">
+<div class="b-source-code" data-copy-target="source-code"><pre class="chroma-chroma chroma-light"><code><span class="chroma-line"><span class="chroma-ln" id="L1"><a class="chroma-lnlinks" href="#L1">  1</a></span><span class="chroma-cl"># Affinity graph and lineage map: design
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L2"><a class="chroma-lnlinks" href="#L2">  2</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L3"><a class="chroma-lnlinks" href="#L3">  3</a></span><span class="chroma-cl">A social graph on gno.land where people find each other progressively and form
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L4"><a class="chroma-lnlinks" href="#L4">  4</a></span><span class="chroma-cl">clusters. It is a web of **affinity, not trust**: nobody vouches for anybody, nothing
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L5"><a class="chroma-lnlinks" href="#L5">  5</a></span><span class="chroma-cl">is at stake, and the only signal that counts is reciprocity. Any realm can import the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L6"><a class="chroma-lnlinks" href="#L6">  6</a></span><span class="chroma-cl">data and use it instantly, run a scoped copy in its own ecosystem, or succeed it.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L7"><a class="chroma-lnlinks" href="#L7">  7</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L8"><a class="chroma-lnlinks" href="#L8">  8</a></span><span class="chroma-cl">Measured 2026-12-09 against `gnolang/gno` master `4c8ca19` and the `chain/onyx` tag
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L9"><a class="chroma-lnlinks" href="#L9">  9</a></span><span class="chroma-cl">`5cdbc25` (what onyx-1 runs, `v1.0.0-rc.0`). Every package here passes `gno lint` and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L10"><a class="chroma-lnlinks" href="#L10"> 10</a></span><span class="chroma-cl">`gno test` on both.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L11"><a class="chroma-lnlinks" href="#L11"> 11</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L12"><a class="chroma-lnlinks" href="#L12"> 12</a></span><span class="chroma-cl">## The chain, who imports what
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L13"><a class="chroma-lnlinks" href="#L13"> 13</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L14"><a class="chroma-lnlinks" href="#L14"> 14</a></span><span class="chroma-cl">```
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L15"><a class="chroma-lnlinks" href="#L15"> 15</a></span><span class="chroma-cl">p/moul/cow/v0            copy-on-write AVL (existing)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L16"><a class="chroma-lnlinks" href="#L16"> 16</a></span><span class="chroma-cl">p/nt/bptree/v0           B+ tree (upstream)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L17"><a class="chroma-lnlinks" href="#L17"> 17</a></span><span class="chroma-cl">p/moul/lineage/v0        smart map: layers, lifecycle, heir, Join; snapshots on request  &lt;- bptree, cow
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L18"><a class="chroma-lnlinks" href="#L18"> 18</a></span><span class="chroma-cl">p/moul/affinity/v0       ABI only: Edge, Reader, ValidateScope, MutualOf (stdlib only)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L19"><a class="chroma-lnlinks" href="#L19"> 19</a></span><span class="chroma-cl">p/moul/affinity/rich/v0  the optional ABI: rich.Reader (Tags, Profile), Profile  &lt;- affinity
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L20"><a class="chroma-lnlinks" href="#L20"> 20</a></span><span class="chroma-cl">p/moul/affinity/graph/v0 the implementation                                    &lt;- lineage, affinity, rich
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L21"><a class="chroma-lnlinks" href="#L21"> 21</a></span><span class="chroma-cl">p/moul/affinity/page/v0  an address page from any affinity.Reader              &lt;- affinity
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L22"><a class="chroma-lnlinks" href="#L22"> 22</a></span><span class="chroma-cl">p/moul/affinity/teams/v0 the one team builder, rule C, over any affinity.Reader &lt;- affinity
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L23"><a class="chroma-lnlinks" href="#L23"> 23</a></span><span class="chroma-cl">r/moul/affinity/gen1/v0  generation 1, the canonical graph (&#34;v1&#34; below)        &lt;- graph, page
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L24"><a class="chroma-lnlinks" href="#L24"> 24</a></span><span class="chroma-cl">r/moul/affinity/gen2/v0  generation 2, the richer successor (&#34;v2&#34; below)       &lt;- gen1, graph, page, rich
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L25"><a class="chroma-lnlinks" href="#L25"> 25</a></span><span class="chroma-cl">r/moul/affinity/examples/reader    imports v1 only, zero state
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L26"><a class="chroma-lnlinks" href="#L26"> 26</a></span><span class="chroma-cl">r/moul/affinity/examples/scoped    own &#34;example:&#34; graph, FOLLOW-attached to v1, owning its scope, Reparent
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L27"><a class="chroma-lnlinks" href="#L27"> 27</a></span><span class="chroma-cl">r/moul/affinity/examples/snapshot  a contest in rounds, its own snapshotting graph
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L28"><a class="chroma-lnlinks" href="#L28"> 28</a></span><span class="chroma-cl">r/moul/affinity/examples/iface     imports the ABI and the teams library only, takes any Reader
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L29"><a class="chroma-lnlinks" href="#L29"> 29</a></span><span class="chroma-cl">r/moul/affinity/examples/teams     own &#34;hackathon:&#34; graph over v1: teams of 4 with the teams library (loop 3)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L30"><a class="chroma-lnlinks" href="#L30"> 30</a></span><span class="chroma-cl">r/moul/affinity/examples/events    own &#34;event:&#34; graph over v1: intros among attendees, ratings in event:&lt;id&gt;: (loop 3)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L31"><a class="chroma-lnlinks" href="#L31"> 31</a></span><span class="chroma-cl">```
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L32"><a class="chroma-lnlinks" href="#L32"> 32</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L33"><a class="chroma-lnlinks" href="#L33"> 33</a></span><span class="chroma-cl">The walkthrough for a realm that wants to build on it, with copy-paste snippets, is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L34"><a class="chroma-lnlinks" href="#L34"> 34</a></span><span class="chroma-cl">`r/moul/affinity/README.md`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L35"><a class="chroma-lnlinks" href="#L35"> 35</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L36"><a class="chroma-lnlinks" href="#L36"> 36</a></span><span class="chroma-cl">### The ecosystem demo (exploration loop 3, 2026-12-10)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L37"><a class="chroma-lnlinks" href="#L37"> 37</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L38"><a class="chroma-lnlinks" href="#L38"> 38</a></span><span class="chroma-cl">Two realms that import v1 and use it in their own scope, the pattern @moul asked for
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L39"><a class="chroma-lnlinks" href="#L39"> 39</a></span><span class="chroma-cl">from the start:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L40"><a class="chroma-lnlinks" href="#L40"> 40</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L41"><a class="chroma-lnlinks" href="#L41"> 41</a></span><span class="chroma-cl">- **teams** runs `graph.NewChild(&#34;hackathon:&#34;, gen1.Reader(), {HalfLife: a week})`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L42"><a class="chroma-lnlinks" href="#L42"> 42</a></span><span class="chroma-cl">  `Build(reader, scope, people, k)` takes any `affinity.Reader`: groups grow pair by
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L43"><a class="chroma-lnlinks" href="#L43"> 43</a></span><span class="chroma-cl">  pair, matched pairs first, then every tie, strongest first, as far as k allows; then
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L44"><a class="chroma-lnlinks" href="#L44"> 44</a></span><span class="chroma-cl">  groups are seated largest first into the team they have the most affinity with, a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L45"><a class="chroma-lnlinks" href="#L45"> 45</a></span><span class="chroma-cl">  shared cluster only breaking a tie. A pair&#39;s affinity is its mutual in the scope, else
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L46"><a class="chroma-lnlinks" href="#L46"> 46</a></span><span class="chroma-cl">  its global mutual. A veto, in the scope or in the global graph it reads through, rules
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L47"><a class="chroma-lnlinks" href="#L47"> 47</a></span><span class="chroma-cl">  a team out. It reads each participant once (two `Out` scans, two `Mutuals` scans,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L48"><a class="chroma-lnlinks" href="#L48"> 48</a></span><span class="chroma-cl">  cluster, matches), then works in memory.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L49"><a class="chroma-lnlinks" href="#L49"> 49</a></span><span class="chroma-cl">- **The live onyx-1 run (2026-12-10) found the first cut wrong.** It seated groups by
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L50"><a class="chroma-lnlinks" href="#L50"> 50</a></span><span class="chroma-cl">  cluster first and filled a cluster&#39;s team greedily: with A = t1 t2 t3, B = t4 t5 at
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L51"><a class="chroma-lnlinks" href="#L51"> 51</a></span><span class="chroma-cl">  90 and a 20/25 bridge t3 t4, t4 joined A&#39;s team and t5 sat alone. And the hackathon
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L52"><a class="chroma-lnlinks" href="#L52"> 52</a></span><span class="chroma-cl">  scope was nearly empty, because the communities were declared globally. Now a pair is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L53"><a class="chroma-lnlinks" href="#L53"> 53</a></span><span class="chroma-cl">  split only by a veto, or when one of the two is matched or tied at least as strongly
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L54"><a class="chroma-lnlinks" href="#L54"> 54</a></span><span class="chroma-cl">  inside their own team (`teams.TestBuildKeepsStrongPairs`, random graphs, and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L55"><a class="chroma-lnlinks" href="#L55"> 55</a></span><span class="chroma-cl">  `TestLiveOnyx`, the whole run replayed with the veto and the one-sided edge it never
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L56"><a class="chroma-lnlinks" href="#L56"> 56</a></span><span class="chroma-cl">  exercised). The cost: a group held together by ties (or a match) is never broken up
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L57"><a class="chroma-lnlinks" href="#L57"> 57</a></span><span class="chroma-cl">  to fill a team, so `len(people)/k` rounded up is a target, not a bound: two triangles
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L58"><a class="chroma-lnlinks" href="#L58"> 58</a></span><span class="chroma-cl">  and a pair make 3 + 3 + 2 for k = 4, however weak their ties, where the first cut made
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L59"><a class="chroma-lnlinks" href="#L59"> 59</a></span><span class="chroma-cl">  two teams of 4. examples/iface had the same flaw and the same fix.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L60"><a class="chroma-lnlinks" href="#L60"> 60</a></span><span class="chroma-cl">- **Rule C (2026-12-11, @moul&#39;s decision on that cost)**: only a match or a tie of
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L61"><a class="chroma-lnlinks" href="#L61"> 61</a></span><span class="chroma-cl">  mutual `teams.Glue = 50` or more glues two people into a team; a weaker tie only
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L62"><a class="chroma-lnlinks" href="#L62"> 62</a></span><span class="chroma-cl">  decides seating. The &#34;never split&#34; property now holds from 50 up: a pair at 50 or
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L63"><a class="chroma-lnlinks" href="#L63"> 63</a></span><span class="chroma-cl">  more is split only by a veto, or by a match or a tie at least as strong inside one of
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L64"><a class="chroma-lnlinks" href="#L64"> 64</a></span><span class="chroma-cl">  the two&#39;s own team. Weak ties still grow groups, strongest first, but only while the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L65"><a class="chroma-lnlinks" href="#L65"> 65</a></span><span class="chroma-cl">  groups pack into the target number of teams (first-fit decreasing on the group
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L66"><a class="chroma-lnlinks" href="#L66"> 66</a></span><span class="chroma-cl">  sizes): two weak triangles and a weak pair make 4 + 4, two strong ones and a strong
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L67"><a class="chroma-lnlinks" href="#L67"> 67</a></span><span class="chroma-cl">  pair still make 3 + 3 + 2. Among equal weak ties the pair more tied to the rest goes
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L68"><a class="chroma-lnlinks" href="#L68"> 68</a></span><span class="chroma-cl">  first, so a weak triangle closes before a weak pair takes its places
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L69"><a class="chroma-lnlinks" href="#L69"> 69</a></span><span class="chroma-cl">  (`teams/filetests/z_rule_c_filetest.gno`, `z_live_onyx_filetest.gno`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L70"><a class="chroma-lnlinks" href="#L70"> 70</a></span><span class="chroma-cl">  `TestNeverSplitAboveGlue`). The promise needs `k &gt;= 2` and a Reader whose `Out` lists
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L71"><a class="chroma-lnlinks" href="#L71"> 71</a></span><span class="chroma-cl">  every edge (vetoes sort last there).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L72"><a class="chroma-lnlinks" href="#L72"> 72</a></span><span class="chroma-cl">- **Review of rule C** (fresh reviewer, code only; nothing High), fixed: seating that
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L73"><a class="chroma-lnlinks" href="#L73"> 73</a></span><span class="chroma-cl">  spreads unrelated groups over new teams made 5 + 5 + 2 where 6 + 6 fit (k = 6, groups
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L74"><a class="chroma-lnlinks" href="#L74"> 74</a></span><span class="chroma-cl">  3 3 2 2 2), and weak merges that ignore vetoes turned three vetoes into a triangle
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L75"><a class="chroma-lnlinks" href="#L75"> 75</a></span><span class="chroma-cl">  that needed a third team. Now a seating with more teams than the target is retried
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L76"><a class="chroma-lnlinks" href="#L76"> 76</a></span><span class="chroma-cl">  without spreading and from the strong groups alone, the fewest wins, and the most
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L77"><a class="chroma-lnlinks" href="#L77"> 77</a></span><span class="chroma-cl">  constrained group of a size is seated first (`TestFewestTeams`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L78"><a class="chroma-lnlinks" href="#L78"> 78</a></span><span class="chroma-cl">  `TestWeakMergesAndVetoes`). Still a heuristic: seating under vetoes is graph colouring
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L79"><a class="chroma-lnlinks" href="#L79"> 79</a></span><span class="chroma-cl">  with capacities, so a pathological veto pattern can need one team more than the best.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L80"><a class="chroma-lnlinks" href="#L80"> 80</a></span><span class="chroma-cl">  `make onyx-bundle` lists `p/moul/affinity/teams`. Measured by the reviewer: one Build
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L81"><a class="chroma-lnlinks" href="#L81"> 81</a></span><span class="chroma-cl">  over 32 people all tied costs ~0.88B gas, the same as before the library (reads and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L82"><a class="chroma-lnlinks" href="#L82"> 82</a></span><span class="chroma-cl">  string keys, not the packing), and the teams realm runs it on every Render.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L83"><a class="chroma-lnlinks" href="#L83"> 83</a></span><span class="chroma-cl">- **One builder** (2026-12-11): the builder lives in `p/moul/affinity/teams`, a pure
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L84"><a class="chroma-lnlinks" href="#L84"> 84</a></span><span class="chroma-cl">  library on the ABI; examples/teams and examples/iface call it, so the two copies that
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L85"><a class="chroma-lnlinks" href="#L85"> 85</a></span><span class="chroma-cl">  had drifted (iface read pairwise with `Edge`, ignored matches and the global
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L86"><a class="chroma-lnlinks" href="#L86"> 86</a></span><span class="chroma-cl">  fallback) are one. iface still imports no graph and no realm.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L87"><a class="chroma-lnlinks" href="#L87"> 87</a></span><span class="chroma-cl">- **events** runs one child over the `event:` prefix, so every `event:&lt;id&gt;:` scope is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L88"><a class="chroma-lnlinks" href="#L88"> 88</a></span><span class="chroma-cl">  its own. An intro is an attendee two global mutual hops away (a&#39;s 16 strongest ties,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L89"><a class="chroma-lnlinks" href="#L89"> 89</a></span><span class="chroma-cl">  each scanned once), restricted to the attendee list, minus whoever a rated at the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L90"><a class="chroma-lnlinks" href="#L90"> 90</a></span><span class="chroma-cl">  event and whoever keeps a away.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L91"><a class="chroma-lnlinks" href="#L91"> 91</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L92"><a class="chroma-lnlinks" href="#L92"> 92</a></span><span class="chroma-cl">Decided: both are **private** (nothing imports them, so a fix redeploys in place;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L93"><a class="chroma-lnlinks" href="#L93"> 93</a></span><span class="chroma-cl">redeploying wipes their rosters, which a demo can afford). Both have the permissionless
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L94"><a class="chroma-lnlinks" href="#L94"> 94</a></span><span class="chroma-cl">`Reparent` of examples/scoped, so a paused v1&#39;s migration does not silently drop the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L95"><a class="chroma-lnlinks" href="#L95"> 95</a></span><span class="chroma-cl">global vetoes they honour. The loop-3 review found a griefing path: one account could
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L96"><a class="chroma-lnlinks" href="#L96"> 96</a></span><span class="chroma-cl">create all 32 events forever; now an organizer holds one live event, may remove an
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L97"><a class="chroma-lnlinks" href="#L97"> 97</a></span><span class="chroma-cl">attendee and closes it to free the slot, and teams&#39; organizer (its deployer, read in
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L98"><a class="chroma-lnlinks" href="#L98"> 98</a></span><span class="chroma-cl">`init` like v1&#39;s owner) may kick and start a new round. Intros and team sums read
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L99"><a class="chroma-lnlinks" href="#L99"> 99</a></span><span class="chroma-cl">weights as declared; only the scopes&#39; clusters and suggestions decay.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L100"><a class="chroma-lnlinks" href="#L100">100</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L101"><a class="chroma-lnlinks" href="#L101">101</a></span><span class="chroma-cl">## Gale-Shapley, and why it is the wrong tool here
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L102"><a class="chroma-lnlinks" href="#L102">102</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L103"><a class="chroma-lnlinks" href="#L103">103</a></span><span class="chroma-cl">Gale-Shapley (deferred acceptance) gives a **stable one-to-one matching on a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L104"><a class="chroma-lnlinks" href="#L104">104</a></span><span class="chroma-cl">bipartite market** in O(n²) proposals. It is proposer-optimal, receiver-pessimal, and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L105"><a class="chroma-lnlinks" href="#L105">105</a></span><span class="chroma-cl">strategy-proof for proposers only. Every one of its premises fails for a social
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L106"><a class="chroma-lnlinks" href="#L106">106</a></span><span class="chroma-cl">network:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L107"><a class="chroma-lnlinks" href="#L107">107</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L108"><a class="chroma-lnlinks" href="#L108">108</a></span><span class="chroma-cl">| Gale-Shapley assumes | a social network has |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L109"><a class="chroma-lnlinks" href="#L109">109</a></span><span class="chroma-cl">|---|---|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L110"><a class="chroma-lnlinks" href="#L110">110</a></span><span class="chroma-cl">| two sides (men/women, students/schools) | one side: anybody can match anybody. That is the **stable roommates** problem, and Irving (1985) showed an instance may have **no** stable matching at all |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L111"><a class="chroma-lnlinks" href="#L111">111</a></span><span class="chroma-cl">| one partner each | people want several links: many-to-many **b-matching** (hospitals/residents generalised) |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L112"><a class="chroma-lnlinks" href="#L112">112</a></span><span class="chroma-cl">| complete strict preference lists | sparse, tied signals: **SMTI**, where only weak stability is tractable and maximum stable matching is NP-hard |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L113"><a class="chroma-lnlinks" href="#L113">113</a></span><span class="chroma-cl">| one global run over a fixed population | arrivals, departures, changing minds; on chain every step must be **incremental, local and gas-bounded** |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L114"><a class="chroma-lnlinks" href="#L114">114</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L115"><a class="chroma-lnlinks" href="#L115">115</a></span><span class="chroma-cl">### What we do instead
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L116"><a class="chroma-lnlinks" href="#L116">116</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L117"><a class="chroma-lnlinks" href="#L117">117</a></span><span class="chroma-cl">1. **Preferences come from the graph, not from lists.** Both sides of a pair rank it
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L118"><a class="chroma-lnlinks" href="#L118">118</a></span><span class="chroma-cl">   by the same number, `Mutual(a,b) = min(w(a,b), w(b,a))` when both are positive.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L119"><a class="chroma-lnlinks" href="#L119">119</a></span><span class="chroma-cl">   Ties and sparsity are native: no edge means no preference, not &#34;last&#34;.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L120"><a class="chroma-lnlinks" href="#L120">120</a></span><span class="chroma-cl">2. **Incremental local deferred acceptance over k = 8 slots.** `Propose(to)` is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L121"><a class="chroma-lnlinks" href="#L121">121</a></span><span class="chroma-cl">   accepted when both sides have a free slot or a weakest match that the pair beats;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L122"><a class="chroma-lnlinks" href="#L122">122</a></span><span class="chroma-cl">   the displaced match is dissolved. O(k) per transaction, four person rows touched at
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L123"><a class="chroma-lnlinks" href="#L123">123</a></span><span class="chroma-cl">   most.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L124"><a class="chroma-lnlinks" href="#L124">124</a></span><span class="chroma-cl">3. **It cannot cycle, and that is the improvement.** Because preferences derive from
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L125"><a class="chroma-lnlinks" href="#L125">125</a></span><span class="chroma-cl">   one symmetric edge weight (ties broken by the pair key, a total order both ends
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L126"><a class="chroma-lnlinks" href="#L126">126</a></span><span class="chroma-cl">   agree on), every accepted proposal replaces, at each end, an edge strictly weaker
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L127"><a class="chroma-lnlinks" href="#L127">127</a></span><span class="chroma-cl">   than the one added. The multiset of matched edges rises in a fixed total order, so
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L128"><a class="chroma-lnlinks" href="#L128">128</a></span><span class="chroma-cl">   proposing blocking pairs always terminates, and when none is left the matching is a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L129"><a class="chroma-lnlinks" href="#L129">129</a></span><span class="chroma-cl">   **stable b-matching**: no pair would both rather have each other than their weakest
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L130"><a class="chroma-lnlinks" href="#L130">130</a></span><span class="chroma-cl">   current match. Nobody is forced to propose, so a given state may hold blocking
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L131"><a class="chroma-lnlinks" href="#L131">131</a></span><span class="chroma-cl">   pairs; the claim is about what proposing them does. Irving&#39;s no-solution instances
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L132"><a class="chroma-lnlinks" href="#L132">132</a></span><span class="chroma-cl">   need asymmetric cyclic preferences, which this model cannot express.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L133"><a class="chroma-lnlinks" href="#L133">133</a></span><span class="chroma-cl">   **Tested, not argued**: `graph/stable_test.gno` builds random dense graphs (12
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L134"><a class="chroma-lnlinks" href="#L134">134</a></span><span class="chroma-cl">   people, tied and negative weights, 8 seeds each), proposes blocking pairs in random
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L135"><a class="chroma-lnlinks" href="#L135">135</a></span><span class="chroma-cl">   order and checks at every step that the matched multiset rises lexicographically,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L136"><a class="chroma-lnlinks" href="#L136">136</a></span><span class="chroma-cl">   that lists stay symmetric and at most k, and that no blocking pair is left; a second
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L137"><a class="chroma-lnlinks" href="#L137">137</a></span><span class="chroma-cl">   test moves weights inside one bump window and checks that every pair still blocking
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L138"><a class="chroma-lnlinks" href="#L138">138</a></span><span class="chroma-cl">   at the end is one the cap refused.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L139"><a class="chroma-lnlinks" href="#L139">139</a></span><span class="chroma-cl">4. **A bump cap anyway.** Weights move. Someone flapping a weight could keep
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L140"><a class="chroma-lnlinks" href="#L140">140</a></span><span class="chroma-cl">   displacing the same victim, so a person can lose at most `MaxBumps = 4` matches to
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L141"><a class="chroma-lnlinks" href="#L141">141</a></span><span class="chroma-cl">   other people&#39;s proposals per `BumpWindow = 1000` blocks; past that their list is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L142"><a class="chroma-lnlinks" href="#L142">142</a></span><span class="chroma-cl">   protected and the proposal is refused with the block it unlocks at. Stability is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L143"><a class="chroma-lnlinks" href="#L143">143</a></span><span class="chroma-cl">   therefore &#34;stable up to the cap&#34;: an honest market never reaches it.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L144"><a class="chroma-lnlinks" href="#L144">144</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L145"><a class="chroma-lnlinks" href="#L145">145</a></span><span class="chroma-cl">A match whose mutual affinity drops to zero (one side lowers, removes or vetoes) is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L146"><a class="chroma-lnlinks" href="#L146">146</a></span><span class="chroma-cl">dissolved on that write; a changed score is updated at both ends.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L147"><a class="chroma-lnlinks" href="#L147">147</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L148"><a class="chroma-lnlinks" href="#L148">148</a></span><span class="chroma-cl">## The graph model
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L149"><a class="chroma-lnlinks" href="#L149">149</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L150"><a class="chroma-lnlinks" href="#L150">150</a></span><span class="chroma-cl">- **Edge**: `(from, to, weight -100..100, height, scope)`. Scope `&#34;&#34;` is global; any
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L151"><a class="chroma-lnlinks" href="#L151">151</a></span><span class="chroma-cl">  other scope is `[a-z0-9:_-]{1,32}`, so it is safe as a key segment and in markdown.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L152"><a class="chroma-lnlinks" href="#L152">152</a></span><span class="chroma-cl">  A graph has a prefix and writes only scopes starting with it (`example:`); a prefix
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L153"><a class="chroma-lnlinks" href="#L153">153</a></span><span class="chroma-cl">  ends with `:`, or `dao` would also claim `daoist`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L154"><a class="chroma-lnlinks" href="#L154">154</a></span><span class="chroma-cl">- **The ABI** (`p/moul/affinity`, round 2): `Edge`, `Out`, `In(scope, to, after,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L155"><a class="chroma-lnlinks" href="#L155">155</a></span><span class="chroma-cl">  limit)` with a cursor so every in-edge is reachable, `Mutual`, `Mutuals` (a&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L156"><a class="chroma-lnlinks" href="#L156">156</a></span><span class="chroma-cl">  people), `Suggest`, `Cluster`, `Matches(scope, a, limit)` (round 4: the one list
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L157"><a class="chroma-lnlinks" href="#L157">157</a></span><span class="chroma-cl">  that had no limit); a limit of 0 means the implementation&#39;s cap everywhere. Realm
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L158"><a class="chroma-lnlinks" href="#L158">158</a></span><span class="chroma-cl">  writes take the scope first, like every read: `Set(cur, scope, to, weight)`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L159"><a class="chroma-lnlinks" href="#L159">159</a></span><span class="chroma-cl">- **Tags and profiles are a separate ABI** (`p/moul/affinity/rich`, round 4):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L160"><a class="chroma-lnlinks" href="#L160">160</a></span><span class="chroma-cl">  `rich.Reader` is an `affinity.Reader` plus `Tags` and `Profile`. A profile field is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L161"><a class="chroma-lnlinks" href="#L161">161</a></span><span class="chroma-cl">  a new major of that small package, never of the base every consumer imports.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L162"><a class="chroma-lnlinks" href="#L162">162</a></span><span class="chroma-cl">- **The graph&#39;s write API** (round 4): `Set` returns `(Change, error)`, the one write
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L163"><a class="chroma-lnlinks" href="#L163">163</a></span><span class="chroma-cl">  call, where there were `Set` and `Write`. A dissolved match is an `Unmatch{A, B}`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L164"><a class="chroma-lnlinks" href="#L164">164</a></span><span class="chroma-cl">  (&#34;A lost B&#34;, exactly the `Unmatched` event&#39;s `a`/`b`), in `Change.Unmatched` and in
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L165"><a class="chroma-lnlinks" href="#L165">165</a></span><span class="chroma-cl">  `Outcome.Bumped`, which replaced the parallel `Bumped`/`Lost` lists.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L166"><a class="chroma-lnlinks" href="#L166">166</a></span><span class="chroma-cl">- **Events** rebuild everything derived: `AffinitySet{from,to,scope,weight,via}`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L167"><a class="chroma-lnlinks" href="#L167">167</a></span><span class="chroma-cl">  `Matched{a,b,scope,score}`, `Unmatched{a,b,scope,reason}` (unmatch, dissolved,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L168"><a class="chroma-lnlinks" href="#L168">168</a></span><span class="chroma-cl">  bumped), `Relabeled{addr,scope,label}`, plus the lifecycle (`Extension`, `Paused`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L169"><a class="chroma-lnlinks" href="#L169">169</a></span><span class="chroma-cl">  `Frozen`, `Migrated`, round 4 `HeirReader{heir}`; round 4 also adds `via` to
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L170"><a class="chroma-lnlinks" href="#L170">170</a></span><span class="chroma-cl">  `Matched` and `Unmatched`, the extension path or &#34;&#34;, as `AffinitySet` had); v2 adds `TagsSet`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L171"><a class="chroma-lnlinks" href="#L171">171</a></span><span class="chroma-cl">  `ProfileSet`, `ProfileCleared` and the same lifecycle events for its own rows;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L172"><a class="chroma-lnlinks" href="#L172">172</a></span><span class="chroma-cl">  examples/scoped emits `Reparented{heir}`. Pinned in
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L173"><a class="chroma-lnlinks" href="#L173">173</a></span><span class="chroma-cl">  `gen1/filetests/z_events_filetest.gno`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L174"><a class="chroma-lnlinks" href="#L174">174</a></span><span class="chroma-cl">- **A child owns its scopes.** v1&#39;s prefix is `&#34;&#34;`, so anybody can write `example:`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L175"><a class="chroma-lnlinks" href="#L175">175</a></span><span class="chroma-cl">  there. A child graph over v1 with prefix `example:` hides v1&#39;s rows under its prefix
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L176"><a class="chroma-lnlinks" href="#L176">176</a></span><span class="chroma-cl">  and reads every other scope live. Reading both was a real defect (round-1 review):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L177"><a class="chroma-lnlinks" href="#L177">177</a></span><span class="chroma-cl">  a parent write changed an edge under the child&#39;s derived rows, so a veto left a match
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L178"><a class="chroma-lnlinks" href="#L178">178</a></span><span class="chroma-cl">  standing and a list could hold one person twice (`TestChildOwnsItsScopes`). An heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L179"><a class="chroma-lnlinks" href="#L179">179</a></span><span class="chroma-cl">  of a paused or frozen parent passes `Options{Heir: true}`, reads everything, and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L180"><a class="chroma-lnlinks" href="#L180">180</a></span><span class="chroma-cl">  takes its parent&#39;s prefix exactly (round 4, below).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L181"><a class="chroma-lnlinks" href="#L181">181</a></span><span class="chroma-cl">- **Weight 0** removes the edge (a tombstone when a parent layer holds it).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L182"><a class="chroma-lnlinks" href="#L182">182</a></span><span class="chroma-cl">- **Negative** means keep away: excluded from suggestions (both directions),
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L183"><a class="chroma-lnlinks" href="#L183">183</a></span><span class="chroma-cl">  clusters and matches, and it vetoes the pair.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L184"><a class="chroma-lnlinks" href="#L184">184</a></span><span class="chroma-cl">- **Writes are always for the caller.** The realm passes its verified caller.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L185"><a class="chroma-lnlinks" href="#L185">185</a></span><span class="chroma-cl">- **Suggest(a, n)**: two mutual hops, `score(c) = Σ_b Mutual(a,b)·Mutual(b,c)/100`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L186"><a class="chroma-lnlinks" href="#L186">186</a></span><span class="chroma-cl">  expanding the `HopFanout = 16` strongest ties at each hop, minus everyone a declared
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L187"><a class="chroma-lnlinks" href="#L187">187</a></span><span class="chroma-cl">  anything about and anyone keeping a away. At most 256 candidates scored, whatever
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L188"><a class="chroma-lnlinks" href="#L188">188</a></span><span class="chroma-cl">  the graph&#39;s size. One-sided crushes surface nobody: reciprocity is the anti-spam.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L189"><a class="chroma-lnlinks" href="#L189">189</a></span><span class="chroma-cl">- **Clusters**: a local modularity move recomputed on touch (loop 2; rounds 1-4 used
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L190"><a class="chroma-lnlinks" href="#L190">190</a></span><span class="chroma-cl">  weighted label propagation, which floods, measured below). A newcomer is their own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L191"><a class="chroma-lnlinks" href="#L191">191</a></span><span class="chroma-cl">  label. Eventually consistent and approximate: a label moves only when its owner
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L192"><a class="chroma-lnlinks" href="#L192">192</a></span><span class="chroma-cl">  writes, is written about, or calls `Refresh`. Suggestions and clusters decay with
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L193"><a class="chroma-lnlinks" href="#L193">193</a></span><span class="chroma-cl">  edge age (`HalfLife`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L194"><a class="chroma-lnlinks" href="#L194">194</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L195"><a class="chroma-lnlinks" href="#L195">195</a></span><span class="chroma-cl">### Storage layout and bounds
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L196"><a class="chroma-lnlinks" href="#L196">196</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L197"><a class="chroma-lnlinks" href="#L197">197</a></span><span class="chroma-cl">One lineage map of strings on a B+ tree, every key `table/scope/...`:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L198"><a class="chroma-lnlinks" href="#L198">198</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L199"><a class="chroma-lnlinks" href="#L199">199</a></span><span class="chroma-cl">| row | value | bound |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L200"><a class="chroma-lnlinks" href="#L200">200</a></span><span class="chroma-cl">|---|---|---|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L201"><a class="chroma-lnlinks" href="#L201">201</a></span><span class="chroma-cl">| `o/&lt;scope&gt;/&lt;from&gt;/&lt;to&gt;` | `w:h[:rw:rh]`, rw/rh = to&#39;s weight for from and its height | `MaxOut = 64` per person per scope |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L202"><a class="chroma-lnlinks" href="#L202">202</a></span><span class="chroma-cl">| `i/&lt;scope&gt;/&lt;to&gt;/&lt;from&gt;` | `w:h` | anyone can add one; `In` pages in address order |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L203"><a class="chroma-lnlinks" href="#L203">203</a></span><span class="chroma-cl">| `u/&lt;scope&gt;/&lt;a&gt;` | `deg\|label\|bumps@window\|addr:score,...[\|strength]` | one per person with an edge; k = 8 matches |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L204"><a class="chroma-lnlinks" href="#L204">204</a></span><span class="chroma-cl">| `l/&lt;scope&gt;/&lt;label&gt;` | total strength of a cluster (loop 2) | one per cluster |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L205"><a class="chroma-lnlinks" href="#L205">205</a></span><span class="chroma-cl">| `m/&lt;scope&gt;/m` | twice the scope&#39;s total mutual weight (loop 2) | one per scope |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L206"><a class="chroma-lnlinks" href="#L206">206</a></span><span class="chroma-cl">| `c/&lt;scope&gt;/&lt;from&gt;/&lt;tag&gt;` | `h` (loop 1, private affinity) | `MaxCommits = 16` per person per scope |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L207"><a class="chroma-lnlinks" href="#L207">207</a></span><span class="chroma-cl">| `k//&lt;addr&gt;` | 64 hex, X25519 public key (loop 1) | one per person, global |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L208"><a class="chroma-lnlinks" href="#L208">208</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L209"><a class="chroma-lnlinks" href="#L209">209</a></span><span class="chroma-cl">Three row kinds where there were five. Mutual needs no row: each side&#39;s edge carries
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L210"><a class="chroma-lnlinks" href="#L210">210</a></span><span class="chroma-cl">the other side&#39;s weight, so `Mutual` is one read and `Mutuals` the scan of a&#39;s own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L211"><a class="chroma-lnlinks" href="#L211">211</a></span><span class="chroma-cl">edges. Out-degree, cluster label, match list and bump counter share the person row,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L212"><a class="chroma-lnlinks" href="#L212">212</a></span><span class="chroma-cl">which is absent while all of it is empty. Strings, not structs: an encoded row costs
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L213"><a class="chroma-lnlinks" href="#L213">213</a></span><span class="chroma-cl">its bytes, a stored struct ~780 B more (EFFECTIVE_GNO.md 2.1).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L214"><a class="chroma-lnlinks" href="#L214">214</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L215"><a class="chroma-lnlinks" href="#L215">215</a></span><span class="chroma-cl">**Measured, gno master `4c8ca19`** (`gno test -v` prints storage per filetest; the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L216"><a class="chroma-lnlinks" href="#L216">216</a></span><span class="chroma-cl">round-1 reviewer&#39;s scratch filetests measured the per-row costs):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L217"><a class="chroma-lnlinks" href="#L217">217</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L218"><a class="chroma-lnlinks" href="#L218">218</a></span><span class="chroma-cl">| | before (cow, 5 row kinds) | after (B+ tree, 3 row kinds) |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L219"><a class="chroma-lnlinks" href="#L219">219</a></span><span class="chroma-cl">|---|--:|--:|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L220"><a class="chroma-lnlinks" href="#L220">220</a></span><span class="chroma-cl">| one row, 84 B key, 11 B value | 2,165 B (avl 2,153) | 492 B |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L221"><a class="chroma-lnlinks" href="#L221">221</a></span><span class="chroma-cl">| 4 edges, 2 mutual pairs (`gen1/filetests/z_storage_filetest.gno`) | 29,387 B, 14 rows | **9,922 B**, 11 rows |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L222"><a class="chroma-lnlinks" href="#L222">222</a></span><span class="chroma-cl">| per edge, same scenario | 7,347 B = 734,700 ugnot | 2,480 B = 248,000 ugnot |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L223"><a class="chroma-lnlinks" href="#L223">223</a></span><span class="chroma-cl">| marginal mutual pair at 20-40 pairs (`z_storage_scale_filetest.gno`) | ~15,200 B | **3,954 B** (1,977 B/edge, 197,700 ugnot) |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L224"><a class="chroma-lnlinks" href="#L224">224</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L225"><a class="chroma-lnlinks" href="#L225">225</a></span><span class="chroma-cl">avl would have saved 0.5%: the cost is the tree&#39;s nodes, not the keys, so the backend
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L226"><a class="chroma-lnlinks" href="#L226">226</a></span><span class="chroma-cl">had to change, and only a map that takes snapshots stays on cow (`lineage.Options`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L227"><a class="chroma-lnlinks" href="#L227">227</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L228"><a class="chroma-lnlinks" href="#L228">228</a></span><span class="chroma-cl">**Gas, same filetests, gno master `4c8ca19`** (`gno test -v -print-runtime-metrics`;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L229"><a class="chroma-lnlinks" href="#L229">229</a></span><span class="chroma-cl">the marginal column runs the scale filetest at 20 and 40 pairs, which cancels the cost
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L230"><a class="chroma-lnlinks" href="#L230">230</a></span><span class="chroma-cl">of loading the realm&#39;s code, a share that grows with the code and not with the graph):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L231"><a class="chroma-lnlinks" href="#L231">231</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L232"><a class="chroma-lnlinks" href="#L232">232</a></span><span class="chroma-cl">| | 4 edges | 20 pairs | 40 pairs | marginal per edge |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L233"><a class="chroma-lnlinks" href="#L233">233</a></span><span class="chroma-cl">|---|--:|--:|--:|--:|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L234"><a class="chroma-lnlinks" href="#L234">234</a></span><span class="chroma-cl">| round 2 (`51128b7`) | 15.49M | 262.7M | 529.1M | 6.66M |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L235"><a class="chroma-lnlinks" href="#L235">235</a></span><span class="chroma-cl">| round 3 (`053e5df`) | 17.68M | 284.5M | 572.9M | 7.21M |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L236"><a class="chroma-lnlinks" href="#L236">236</a></span><span class="chroma-cl">| round 4 | **15.57M** | **263.4M** | **530.7M** | **6.68M**, 1,977 B |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L237"><a class="chroma-lnlinks" href="#L237">237</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L238"><a class="chroma-lnlinks" href="#L238">238</a></span><span class="chroma-cl">Round 3&#39;s +8% was `graph.ValidAddress` walking both 40-byte addresses
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L239"><a class="chroma-lnlinks" href="#L239">239</a></span><span class="chroma-cl">(`strings.ToLower`); a plain byte loop got back only 1%, because the interpreter
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L240"><a class="chroma-lnlinks" href="#L240">240</a></span><span class="chroma-cl">charges the loop, not the allocation. Round 4 reads one byte: bech32 refuses a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L241"><a class="chroma-lnlinks" href="#L241">241</a></span><span class="chroma-cl">mixed-case string, so once `IsValid` holds the first byte says the case of all of
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L242"><a class="chroma-lnlinks" href="#L242">242</a></span><span class="chroma-cl">them (`TestValidAddress` pins the refusal this relies on).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L243"><a class="chroma-lnlinks" href="#L243">243</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L244"><a class="chroma-lnlinks" href="#L244">244</a></span><span class="chroma-cl">Gas bounds: a `Set` writes at most five rows (both edge rows, the other side&#39;s edge,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L245"><a class="chroma-lnlinks" href="#L245">245</a></span><span class="chroma-cl">two person rows), reads two edges and two person rows, and per relabel scans one
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L246"><a class="chroma-lnlinks" href="#L246">246</a></span><span class="chroma-cl">person&#39;s edges (at most `MaxOut`) and reads `HopFanout = 16` labels. A `Propose`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L247"><a class="chroma-lnlinks" href="#L247">247</a></span><span class="chroma-cl">touches at most four person rows. Every read walk is capped (`MaxOut`, `MaxList = 64`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L248"><a class="chroma-lnlinks" href="#L248">248</a></span><span class="chroma-cl">`HopFanout`, `MaxSuggest = 20`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L249"><a class="chroma-lnlinks" href="#L249">249</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L250"><a class="chroma-lnlinks" href="#L250">250</a></span><span class="chroma-cl">## Measured: suggestions and clusters (exploration loop 2, 2026-12-10)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L251"><a class="chroma-lnlinks" href="#L251">251</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L252"><a class="chroma-lnlinks" href="#L252">252</a></span><span class="chroma-cl">**Time decay, at read time.** An edge counts `2^(-age/HalfLife)` in suggestions and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L253"><a class="chroma-lnlinks" href="#L253">253</a></span><span class="chroma-cl">clusters, `HalfLife = 2,592,000` blocks (90 days at 3 s), exact at whole half-lives and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L254"><a class="chroma-lnlinks" href="#L254">254</a></span><span class="chroma-cl">linear between, in integers on a x100 scale. No write per tick: the `o/` row now carries
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L255"><a class="chroma-lnlinks" href="#L255">255</a></span><span class="chroma-cl">the other side&#39;s height too (`w:h:rw:rh`, ~8 B), so a decayed mutual is still one read;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L256"><a class="chroma-lnlinks" href="#L256">256</a></span><span class="chroma-cl">a row without it reads its own height for both. Rewriting an edge at the same weight
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L257"><a class="chroma-lnlinks" href="#L257">257</a></span><span class="chroma-cl">refreshes it. `Options.HalfLife` sets it per graph (0 the default, negative off): an
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L258"><a class="chroma-lnlinks" href="#L258">258</a></span><span class="chroma-cl">event scope wants days, not months. `Mutual`, `Mutuals`, `Out` and `Matches` report the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L259"><a class="chroma-lnlinks" href="#L259">259</a></span><span class="chroma-cl">weights as declared, so the ABI means what it meant; `Suggest` decays to
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L260"><a class="chroma-lnlinks" href="#L260">260</a></span><span class="chroma-cl">`ChainHeight()`, `SuggestAt` to a given height, and `Refresh(scope, a, height)` takes
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L261"><a class="chroma-lnlinks" href="#L261">261</a></span><span class="chroma-cl">the height its relabel decays to.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L262"><a class="chroma-lnlinks" href="#L262">262</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L263"><a class="chroma-lnlinks" href="#L263">263</a></span><span class="chroma-cl">**Clustering: label propagation replaced by a local modularity move.** Per touch, a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L264"><a class="chroma-lnlinks" href="#L264">264</a></span><span class="chroma-cl">takes, among its current label and the `ModCandidates = 4` labels its 16 strongest ties
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L265"><a class="chroma-lnlinks" href="#L265">265</a></span><span class="chroma-cl">pull toward most, the label with the largest gain `k(a,L) - k(a)·tot(L)/2m`. It needs
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L266"><a class="chroma-lnlinks" href="#L266">266</a></span><span class="chroma-cl">each person&#39;s strength (a fifth field of `u/`), one `l/&lt;scope&gt;/&lt;label&gt;` row per cluster
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L267"><a class="chroma-lnlinks" href="#L267">267</a></span><span class="chroma-cl">and one `m/&lt;scope&gt;/m` row per scope, kept current on every relabel.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L268"><a class="chroma-lnlinks" href="#L268">268</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L269"><a class="chroma-lnlinks" href="#L269">269</a></span><span class="chroma-cl">**The harness** (`graph/quality_test.gno`, seeds 1-3: `make test` runs seed 1 only and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L270"><a class="chroma-lnlinks" href="#L270">270</a></span><span class="chroma-cl">pins the same conclusions; set `qualitySeeds = 3` for this table, then
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L271"><a class="chroma-lnlinks" href="#L271">271</a></span><span class="chroma-cl">`make test PKG=affinity/graph ARGS=&#39;-v -run TestQuality$&#39;`): 4
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L272"><a class="chroma-lnlinks" href="#L272">272</a></span><span class="chroma-cl">planted communities of 10, each member tying 4 others in its community (weights 40-100,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L273"><a class="chroma-lnlinks" href="#L273">273</a></span><span class="chroma-cl">written in the last quarter half-life), 6 bridges, a sybil ring of 10 (each tied at 100
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L274"><a class="chroma-lnlinks" href="#L274">274</a></span><span class="chroma-cl">to its 4 next) with 3 attack ties to honest people; &#34;drift&#34; moves 40% of members, who keep
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L275"><a class="chroma-lnlinks" href="#L275">275</a></span><span class="chroma-cl">3 strong ties (70-100) in a former community written four half-lives ago. Truth is the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L276"><a class="chroma-lnlinks" href="#L276">276</a></span><span class="chroma-cl">current community. A simulator replays the same writes and touches in memory;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L277"><a class="chroma-lnlinks" href="#L277">277</a></span><span class="chroma-cl">`TestQualitySimulatorIsTheChain` checks it lands on the chain&#39;s labels and strengths
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L278"><a class="chroma-lnlinks" href="#L278">278</a></span><span class="chroma-cl">exactly (it held for label propagation before the switch, and holds for modularity now),
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L279"><a class="chroma-lnlinks" href="#L279">279</a></span><span class="chroma-cl">so the algorithm not on chain compares on equal terms.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L280"><a class="chroma-lnlinks" href="#L280">280</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L281"><a class="chroma-lnlinks" href="#L281">281</a></span><span class="chroma-cl">| graph | clustering | NMI | purity | clusters | honest in a sybil cluster | P@5 | sybils in honest top 5 | honest people the ring is shown |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L282"><a class="chroma-lnlinks" href="#L282">282</a></span><span class="chroma-cl">|---|---|--:|--:|--:|--:|--:|--:|--:|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L283"><a class="chroma-lnlinks" href="#L283">283</a></span><span class="chroma-cl">| static, no decay | label propagation | 100 | 100% | 4 | 0% | 69% | 5% | 23% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L284"><a class="chroma-lnlinks" href="#L284">284</a></span><span class="chroma-cl">| static, no decay | modularity | 98 | 100% | 4 | 0% | 69% | 5% | 23% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L285"><a class="chroma-lnlinks" href="#L285">285</a></span><span class="chroma-cl">| static, decay | label propagation | 100 | 100% | 4 | 0% | 69% | 6% | 23% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L286"><a class="chroma-lnlinks" href="#L286">286</a></span><span class="chroma-cl">| static, decay | modularity | 100 | 100% | 4 | 0% | 69% | 6% | 23% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L287"><a class="chroma-lnlinks" href="#L287">287</a></span><span class="chroma-cl">| drift, no decay | label propagation | **0** | 25% | 1 | 0% | 38% | 0% | 22% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L288"><a class="chroma-lnlinks" href="#L288">288</a></span><span class="chroma-cl">| drift, no decay | modularity | 62 | 81% | 5 | 0% | 38% | 0% | 22% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L289"><a class="chroma-lnlinks" href="#L289">289</a></span><span class="chroma-cl">| drift, decay | label propagation | 48 | 50% | 2 | 0% | 69% | 7% | 21% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L290"><a class="chroma-lnlinks" href="#L290">290</a></span><span class="chroma-cl">| drift, decay | **modularity (kept)** | **94** | **98%** | 4 | 0% | **69%** | 7% | 21% |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L291"><a class="chroma-lnlinks" href="#L291">291</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L292"><a class="chroma-lnlinks" href="#L292">292</a></span><span class="chroma-cl">Suggestions read no label, so their columns depend on decay only. Read it as:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L293"><a class="chroma-lnlinks" href="#L293">293</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L294"><a class="chroma-lnlinks" href="#L294">294</a></span><span class="chroma-cl">- **Decay is what fixes suggestions under drift**: precision at 5 goes from 38% to 69%,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L295"><a class="chroma-lnlinks" href="#L295">295</a></span><span class="chroma-cl">  back to the static level, because the former community&#39;s strong old ties stop
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L296"><a class="chroma-lnlinks" href="#L296">296</a></span><span class="chroma-cl">  outranking the current ones.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L297"><a class="chroma-lnlinks" href="#L297">297</a></span><span class="chroma-cl">- **Label propagation floods.** Under drift, without decay, one label takes the whole
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L298"><a class="chroma-lnlinks" href="#L298">298</a></span><span class="chroma-cl">  graph (NMI 0); with decay it still merges communities pairwise (two clusters). The
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L299"><a class="chroma-lnlinks" href="#L299">299</a></span><span class="chroma-cl">  modularity move refuses a label whose size predicts the ties into it, which is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L300"><a class="chroma-lnlinks" href="#L300">300</a></span><span class="chroma-cl">  exactly what stops a flood through a few bridges: NMI 94 with decay, 62 without.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L301"><a class="chroma-lnlinks" href="#L301">301</a></span><span class="chroma-cl">  Weighing every label instead of the 4 strongest changed nothing on any seed.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L302"><a class="chroma-lnlinks" href="#L302">302</a></span><span class="chroma-cl">- **Sybil containment is reciprocity&#39;s, not the clustering&#39;s**: no honest person ever
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L303"><a class="chroma-lnlinks" href="#L303">303</a></span><span class="chroma-cl">  shares a label with the ring under either algorithm. The ring&#39;s 3 accepted ties show
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L304"><a class="chroma-lnlinks" href="#L304">304</a></span><span class="chroma-cl">  sybils in 5-8% of honest top-5 lists and show the ring 21-23% of honest people; both
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L305"><a class="chroma-lnlinks" href="#L305">305</a></span><span class="chroma-cl">  scale with how many honest people reciprocate a sybil, which nothing on chain can
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L306"><a class="chroma-lnlinks" href="#L306">306</a></span><span class="chroma-cl">  judge.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L307"><a class="chroma-lnlinks" href="#L307">307</a></span><span class="chroma-cl">- **Ranking**: dividing each middle person&#39;s contribution by their tie count (resource
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L308"><a class="chroma-lnlinks" href="#L308">308</a></span><span class="chroma-cl">  allocation) moved P@5 by +1/+2 points static and -1 drift, sybil leak by ±1-2: no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L309"><a class="chroma-lnlinks" href="#L309">309</a></span><span class="chroma-cl">  consistent gain, so `Suggest` keeps the plain sum. The harness still compares both.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L310"><a class="chroma-lnlinks" href="#L310">310</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L311"><a class="chroma-lnlinks" href="#L311">311</a></span><span class="chroma-cl">**Cost** (gen1 storage filetests, master `4c8ca19`, marginal = 40 vs 20 pairs):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L312"><a class="chroma-lnlinks" href="#L312">312</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L313"><a class="chroma-lnlinks" href="#L313">313</a></span><span class="chroma-cl">| | 4 edges | 20 pairs | 40 pairs | marginal per edge |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L314"><a class="chroma-lnlinks" href="#L314">314</a></span><span class="chroma-cl">|---|--:|--:|--:|--:|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L315"><a class="chroma-lnlinks" href="#L315">315</a></span><span class="chroma-cl">| round 4 (label propagation) | 15.57M, 9,922 B | 263.4M | 530.7M | 6.68M, 1,977 B |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L316"><a class="chroma-lnlinks" href="#L316">316</a></span><span class="chroma-cl">| loop 2 (decay + modularity) | 19.04M, 10,815 B | 309.8M | 624.2M | **7.86M (+18%), 1,728 B** |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L317"><a class="chroma-lnlinks" href="#L317">317</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L318"><a class="chroma-lnlinks" href="#L318">318</a></span><span class="chroma-cl">Priced from a scratch filetest (one lineage row read ~103k gas, one row write ~131k
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L319"><a class="chroma-lnlinks" href="#L319">319</a></span><span class="chroma-cl">in the VM), the move adds per `Set` at most ~10 reads (up to 5 cluster totals and the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L320"><a class="chroma-lnlinks" href="#L320">320</a></span><span class="chroma-cl">scope total, per relabel) and ~5 writes (the second person row, 2-3 totals, the scope
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L321"><a class="chroma-lnlinks" href="#L321">321</a></span><span class="chroma-cl">total): ≤1.7M, against the 1.18M measured. Storage per edge fell 13%: fewer people carry a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L322"><a class="chroma-lnlinks" href="#L322">322</a></span><span class="chroma-cl">40-byte label of someone else&#39;s (a ring now splits into several clusters, whose founders
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L323"><a class="chroma-lnlinks" href="#L323">323</a></span><span class="chroma-cl">store none), which outweighs the extra height per edge and one row per cluster.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L324"><a class="chroma-lnlinks" href="#L324">324</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L325"><a class="chroma-lnlinks" href="#L325">325</a></span><span class="chroma-cl">**Limits of the move.** A cluster&#39;s total is the sum of its members&#39; strengths **as of
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L326"><a class="chroma-lnlinks" href="#L326">326</a></span><span class="chroma-cl">their last touch**, so it lags their decay until they act (only the relabelled person&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L327"><a class="chroma-lnlinks" href="#L327">327</a></span><span class="chroma-cl">own strength is refreshed: refreshing its neighbours&#39; would rewrite up to 16 more rows).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L328"><a class="chroma-lnlinks" href="#L328">328</a></span><span class="chroma-cl">One `l/` row per cluster includes every person alone with ties. The harness is 50
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L329"><a class="chroma-lnlinks" href="#L329">329</a></span><span class="chroma-cl">people: it measures the mechanism, not a million users, and it measures a converged
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L330"><a class="chroma-lnlinks" href="#L330">330</a></span><span class="chroma-cl">state (everybody refreshed three times at the end), which is kinder than a real chain.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L331"><a class="chroma-lnlinks" href="#L331">331</a></span><span class="chroma-cl">Rows written before loop 2 decode (an `o/` row without `rh` reads its own height for
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L332"><a class="chroma-lnlinks" href="#L332">332</a></span><span class="chroma-cl">both sides, a `u/` row without a strength reads 0, missing totals read 0), so totals
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L333"><a class="chroma-lnlinks" href="#L333">333</a></span><span class="chroma-cl">stay consistent with what is stored but undercount until people are touched: on an heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L334"><a class="chroma-lnlinks" href="#L334">334</a></span><span class="chroma-cl">of a pre-loop-2 parent, the first relabels keep the old labels.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L335"><a class="chroma-lnlinks" href="#L335">335</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L336"><a class="chroma-lnlinks" href="#L336">336</a></span><span class="chroma-cl">**Review of loop 2** (fresh reviewer, code only; no High), fixed:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L337"><a class="chroma-lnlinks" href="#L337">337</a></span><span class="chroma-cl">- `Suggest` divided each path&#39;s product before summing, so four half-lives on every
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L338"><a class="chroma-lnlinks" href="#L338">338</a></span><span class="chroma-cl">  term rounded to 0 and candidates ranked by address alone. It now ranks by the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L339"><a class="chroma-lnlinks" href="#L339">339</a></span><span class="chroma-cl">  unrounded sum and divides once for the `Score` shown (`TestAgedSuggestionsStillRank`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L340"><a class="chroma-lnlinks" href="#L340">340</a></span><span class="chroma-cl">- The simulator test compared labels and strengths, not the `l/` and `m/` rows: it now
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L341"><a class="chroma-lnlinks" href="#L341">341</a></span><span class="chroma-cl">  compares them too, and `TestTotalsStayTheSumOfTheirMembers` pins the invariant
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L342"><a class="chroma-lnlinks" href="#L342">342</a></span><span class="chroma-cl">  through a veto, Remove, Propose and Unmatch, a Reveal, decay, and an heir halfway
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L343"><a class="chroma-lnlinks" href="#L343">343</a></span><span class="chroma-cl">  through and after a migration.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L344"><a class="chroma-lnlinks" href="#L344">344</a></span><span class="chroma-cl">- A child used the package default half-life, not its parent&#39;s: it inherits now, and an
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L345"><a class="chroma-lnlinks" href="#L345">345</a></span><span class="chroma-cl">  heir must keep its parent&#39;s (the totals it inherits were computed with it).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L346"><a class="chroma-lnlinks" href="#L346">346</a></span><span class="chroma-cl">- Overflow: `Options.HalfLife` is capped at `MaxHalfLife = 2^40` blocks, and the gain&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L347"><a class="chroma-lnlinks" href="#L347">347</a></span><span class="chroma-cl">  `k(a)·tot/2m` scales tot and 2m down together past 2^40 (`share`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L348"><a class="chroma-lnlinks" href="#L348">348</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L349"><a class="chroma-lnlinks" href="#L349">349</a></span><span class="chroma-cl">## Private affinity: a commitment the other side answers (exploration loop 1, 2026-12-10)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L350"><a class="chroma-lnlinks" href="#L350">350</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L351"><a class="chroma-lnlinks" href="#L351">351</a></span><span class="chroma-cl">Every edge is public, so a one-sided crush is visible to everyone. A private
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L352"><a class="chroma-lnlinks" href="#L352">352</a></span><span class="chroma-cl">declaration is a commitment instead (`graph/private.gno`, gen1 `Commit`, `Reveal`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L353"><a class="chroma-lnlinks" href="#L353">353</a></span><span class="chroma-cl">`Withdraw`, `Sweep`, `SetPublicKey`):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L354"><a class="chroma-lnlinks" href="#L354">354</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L355"><a class="chroma-lnlinks" href="#L355">355</a></span><span class="chroma-cl">```
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L356"><a class="chroma-lnlinks" href="#L356">356</a></span><span class="chroma-cl">pair = sha256(&#34;affinity/pair/v0\n&#34; scope &#34;\n&#34; lo &#34;\n&#34; hi &#34;\n&#34; X25519(mine, theirs))   off chain
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L357"><a class="chroma-lnlinks" href="#L357">357</a></span><span class="chroma-cl">dir  = sha256(&#34;affinity/dir/v0\n&#34; pair &#34;\n&#34; from &#34;\n&#34; to)                             graph.DirKey
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L358"><a class="chroma-lnlinks" href="#L358">358</a></span><span class="chroma-cl">tag  = sha256(&#34;affinity/commit/v0\n&#34; scope &#34;\n&#34; from &#34;\n&#34; to &#34;\n&#34; weight &#34;\n&#34; dir)     graph.CommitTag
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L359"><a class="chroma-lnlinks" href="#L359">359</a></span><span class="chroma-cl">```
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L360"><a class="chroma-lnlinks" href="#L360">360</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L361"><a class="chroma-lnlinks" href="#L361">361</a></span><span class="chroma-cl">1. Each person publishes an X25519 public key once (`k//&lt;addr&gt;`, global). Low-order
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L362"><a class="chroma-lnlinks" href="#L362">362</a></span><span class="chroma-cl">   keys, which would make every pair key with their owner computable by anybody, are
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L363"><a class="chroma-lnlinks" href="#L363">363</a></span><span class="chroma-cl">   refused (the fourteen encodings Go&#39;s `crypto/ecdh` refuses, checked).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L364"><a class="chroma-lnlinks" href="#L364">364</a></span><span class="chroma-cl">2. A commits `CommitTag(scope, A, B, wA, DirKey(pair, A, B))`: one row
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L365"><a class="chroma-lnlinks" href="#L365">365</a></span><span class="chroma-cl">   `c/&lt;scope&gt;/&lt;A&gt;/&lt;tag&gt;` holding the height.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L366"><a class="chroma-lnlinks" href="#L366">366</a></span><span class="chroma-cl">3. B, who computes the same pair key (X25519 is symmetric), finds A&#39;s row by trying 100
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L367"><a class="chroma-lnlinks" href="#L367">367</a></span><span class="chroma-cl">   weights, and answers with `Reveal(scope, A, dirAB, wA, wB, myTag)`. The contract
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L368"><a class="chroma-lnlinks" href="#L368">368</a></span><span class="chroma-cl">   recomputes A&#39;s tag, deletes A&#39;s row, and `Set`s both edges at this height. B needs no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L369"><a class="chroma-lnlinks" href="#L369">369</a></span><span class="chroma-cl">   commitment of its own: B&#39;s signature is B&#39;s consent. If B had committed toward A too,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L370"><a class="chroma-lnlinks" href="#L370">370</a></span><span class="chroma-cl">   `myTag` withdraws it in the same call.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L371"><a class="chroma-lnlinks" href="#L371">371</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L372"><a class="chroma-lnlinks" href="#L372">372</a></span><span class="chroma-cl">**Why a pair key, and why a direction key on top.** The contract has to recognise a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L373"><a class="chroma-lnlinks" href="#L373">373</a></span><span class="chroma-cl">commitment as one toward the revealer without anybody else being able to. A private
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L374"><a class="chroma-lnlinks" href="#L374">374</a></span><span class="chroma-cl">salt per commitment cannot do it: nobody but its author could recompute it. A key only
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L375"><a class="chroma-lnlinks" href="#L375">375</a></span><span class="chroma-cl">the two people can compute can, and the tag is the proof: only A can store a row under
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L376"><a class="chroma-lnlinks" href="#L376">376</a></span><span class="chroma-cl">A, and only a holder of the key can compute A&#39;s tag. The pair key binds both addresses
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L377"><a class="chroma-lnlinks" href="#L377">377</a></span><span class="chroma-cl">(lo, hi) and the scope, so one leaked key opens one pair in one scope. The direction key
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L378"><a class="chroma-lnlinks" href="#L378">378</a></span><span class="chroma-cl">is the round-1 review&#39;s fix (High): a reveal used to send the pair key and both
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L379"><a class="chroma-lnlinks" href="#L379">379</a></span><span class="chroma-cl">weights, so a reveal **refused** on chain (it is still in the block, arguments included)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L380"><a class="chroma-lnlinks" href="#L380">380</a></span><span class="chroma-cl">published the key that reads the revealer&#39;s own commitment. Now a reveal sends only the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L381"><a class="chroma-lnlinks" href="#L381">381</a></span><span class="chroma-cl">other side&#39;s direction key: a refused one shows at most the other side&#39;s commitments
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L382"><a class="chroma-lnlinks" href="#L382">382</a></span><span class="chroma-cl">toward the revealer, never the revealer&#39;s.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L383"><a class="chroma-lnlinks" href="#L383">383</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L384"><a class="chroma-lnlinks" href="#L384">384</a></span><span class="chroma-cl">**Threat model, honestly.**
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L385"><a class="chroma-lnlinks" href="#L385">385</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L386"><a class="chroma-lnlinks" href="#L386">386</a></span><span class="chroma-cl">| who | learns |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L387"><a class="chroma-lnlinks" href="#L387">387</a></span><span class="chroma-cl">|---|---|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L388"><a class="chroma-lnlinks" href="#L388">388</a></span><span class="chroma-cl">| anybody watching the chain | that A committed, when, in which scope, how many are pending (A signed a transaction; the row is under A). Never toward whom, never how much: the tag is a hash keyed by 256 secret bits, so neither the enumerable address space nor the 200-value weight domain can be brute-forced |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L389"><a class="chroma-lnlinks" href="#L389">389</a></span><span class="chroma-cl">| the target B | **whether A committed toward B, and at what weight, without answering**: B computes the key and tests 100 tags. Inherent: whoever can answer a commitment can recognise it. And B can make it public at will: by answering (both edges appear, then B may remove its own and leave A&#39;s standing alone), or by publishing the pair or direction key anywhere, since A&#39;s tag stays in the chain&#39;s history (the `Committed` event, the transaction) after any withdraw, sweep or expiry |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L390"><a class="chroma-lnlinks" href="#L390">390</a></span><span class="chroma-cl">| a third party C | nothing from copying A&#39;s tag into C&#39;s own list (`TestPrivateCannotBeForged`), nothing from republishing B&#39;s public key as C&#39;s (the pair key binds the two addresses) |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L391"><a class="chroma-lnlinks" href="#L391">391</a></span><span class="chroma-cl">| an RPC node | the key, if the user computes `CommitTag` through `vm/qeval`, or simulates a `Reveal` for gas, instead of locally. A client checks the row, its expiry, vetoes and MaxOut from public reads before it broadcasts |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L392"><a class="chroma-lnlinks" href="#L392">392</a></span><span class="chroma-cl">| everybody, after a reveal | the pair, both weights, and A&#39;s direction key: any **other** pending commitment of A toward B in that scope (another weight) opens too, and so would a later one. Withdraw the others first, and do not commit toward the same person in that scope again |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L393"><a class="chroma-lnlinks" href="#L393">393</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L394"><a class="chroma-lnlinks" href="#L394">394</a></span><span class="chroma-cl">So it hides a one-sided crush from everyone **except its object**, where the public
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L395"><a class="chroma-lnlinks" href="#L395">395</a></span><span class="chroma-cl">graph hid it from no one, and **only for as long as both people keep the key secret,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L396"><a class="chroma-lnlinks" href="#L396">396</a></span><span class="chroma-cl">forever**: a tag never leaves the history. Not hidden: activity. **The count stays public, and that is a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L397"><a class="chroma-lnlinks" href="#L397">397</a></span><span class="chroma-cl">decision, not a leak to fix**: A&#39;s transaction and A&#39;s row are on chain whatever the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L398"><a class="chroma-lnlinks" href="#L398">398</a></span><span class="chroma-cl">contract renders, so hiding it in Render would be theatre. Instead the protocol makes the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L399"><a class="chroma-lnlinks" href="#L399">399</a></span><span class="chroma-cl">count meaningless as a measure of crushes: a decoy (64 random hex digits) is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L400"><a class="chroma-lnlinks" href="#L400">400</a></span><span class="chroma-cl">indistinguishable from a real tag, so a count is an upper bound. Render shows no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L401"><a class="chroma-lnlinks" href="#L401">401</a></span><span class="chroma-cl">per-person count.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L402"><a class="chroma-lnlinks" href="#L402">402</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L403"><a class="chroma-lnlinks" href="#L403">403</a></span><span class="chroma-cl">**Rules decided.** A private declaration is an affinity, 1..100: a veto is public by
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L404"><a class="chroma-lnlinks" href="#L404">404</a></span><span class="chroma-cl">nature. A public statement wins over an older commitment: a side that already has a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L405"><a class="chroma-lnlinks" href="#L405">405</a></span><span class="chroma-cl">public edge for the other keeps it, and a public veto on either side refuses the reveal,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L406"><a class="chroma-lnlinks" href="#L406">406</a></span><span class="chroma-cl">so a public &#34;no&#34; is never overridden by an older private &#34;yes&#34; (`TestPublicWinsOverPrivate`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L407"><a class="chroma-lnlinks" href="#L407">407</a></span><span class="chroma-cl">`Reveal` is the one place a write is not the caller&#39;s own edge: the other side stored
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L408"><a class="chroma-lnlinks" href="#L408">408</a></span><span class="chroma-cl">that tag under its own address, and nobody else could have. `MaxCommits = 16` per person
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L409"><a class="chroma-lnlinks" href="#L409">409</a></span><span class="chroma-cl">per scope bounds the scan and the parked storage; the MaxOut check runs before anything
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L410"><a class="chroma-lnlinks" href="#L410">410</a></span><span class="chroma-cl">is written, so a refusal keeps the row. A root with a prefix (`NewRoot(&#34;dao:&#34;)`) stores
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L411"><a class="chroma-lnlinks" href="#L411">411</a></span><span class="chroma-cl">no keys: its users publish theirs on a graph with prefix `&#34;&#34;`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L412"><a class="chroma-lnlinks" href="#L412">412</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L413"><a class="chroma-lnlinks" href="#L413">413</a></span><span class="chroma-cl">**Expiry and the deposit.** A commitment is revealable for `CommitTTL = 200,000` blocks
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L414"><a class="chroma-lnlinks" href="#L414">414</a></span><span class="chroma-cl">(about a week at 3 s). After that `Reveal` refuses it, and anybody may `Sweep` it: the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L415"><a class="chroma-lnlinks" href="#L415">415</a></span><span class="chroma-cl">signer of the transaction that frees bytes receives their refund (measured, below), so
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L416"><a class="chroma-lnlinks" href="#L416">416</a></span><span class="chroma-cl">the sweeper collects the author&#39;s deposit. That is the cleanup incentive, and the reason
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L417"><a class="chroma-lnlinks" href="#L417">417</a></span><span class="chroma-cl">to `Withdraw` your own in time. A `Commit` also deletes its author&#39;s own expired rows on
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L418"><a class="chroma-lnlinks" href="#L418">418</a></span><span class="chroma-cl">the way. Measured (`gen1/filetests/z_commit_storage_filetest.gno`, master `4c8ca19`):
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L419"><a class="chroma-lnlinks" href="#L419">419</a></span><span class="chroma-cl">**~516 B per commitment, 51,600 ugnot**, ~2.0M gas per `Commit` in the VM.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L420"><a class="chroma-lnlinks" href="#L420">420</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L421"><a class="chroma-lnlinks" href="#L421">421</a></span><span class="chroma-cl">**Composition.** Commitments are graph rows like the other three, keyed
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L422"><a class="chroma-lnlinks" href="#L422">422</a></span><span class="chroma-cl">`table/scope/...`, so nothing new was needed: `Mutual`, `Suggest`, clusters and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L423"><a class="chroma-lnlinks" href="#L423">423</a></span><span class="chroma-cl">matches read `o/` and `u/` only, so they see revealed pairs only; a child that owns its
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L424"><a class="chroma-lnlinks" href="#L424">424</a></span><span class="chroma-cl">scopes hides its parent&#39;s commitments there (`masked`); `Migrate` hands commitments and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L425"><a class="chroma-lnlinks" href="#L425">425</a></span><span class="chroma-cl">keys to the heir like any row, and the heir&#39;s graph answers them
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L426"><a class="chroma-lnlinks" href="#L426">426</a></span><span class="chroma-cl">(`TestPrivateComposesWithLineage`). Keys are global (`k//&lt;addr&gt;`): only a graph with
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L427"><a class="chroma-lnlinks" href="#L427">427</a></span><span class="chroma-cl">prefix `&#34;&#34;` stores them, and a child reads its parent&#39;s.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L428"><a class="chroma-lnlinks" href="#L428">428</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L429"><a class="chroma-lnlinks" href="#L429">429</a></span><span class="chroma-cl">**Paused v1 strands commitments until its heir offers the calls** (round-1 review,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L430"><a class="chroma-lnlinks" href="#L430">430</a></span><span class="chroma-cl">Medium, kept and stated): a paused lineage map refuses every write, so `Commit`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L431"><a class="chroma-lnlinks" href="#L431">431</a></span><span class="chroma-cl">`Withdraw`, `Sweep`, `Reveal` and `SetPublicKey` all fail on v1 from `Pause` on, and a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L432"><a class="chroma-lnlinks" href="#L432">432</a></span><span class="chroma-cl">migrated commitment can be answered, withdrawn or swept only where the heir realm
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L433"><a class="chroma-lnlinks" href="#L433">433</a></span><span class="chroma-cl">exposes them. **An heir of v1 must expose all five**, like it must expose
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L434"><a class="chroma-lnlinks" href="#L434">434</a></span><span class="chroma-cl">`SetHeirReader`/`HeirReader` for its own successor; no heir exists yet, so this is the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L435"><a class="chroma-lnlinks" href="#L435">435</a></span><span class="chroma-cl">rule it is written against. What the graph guarantees an heir (this iteration,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L436"><a class="chroma-lnlinks" href="#L436">436</a></span><span class="chroma-cl">`TestHeirAnswersEveryPrivateCall`): all five work on the heir from the moment it exists,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L437"><a class="chroma-lnlinks" href="#L437">437</a></span><span class="chroma-cl">on commitments still sitting in the paused v1 as well as migrated ones, and a later
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L438"><a class="chroma-lnlinks" href="#L438">438</a></span><span class="chroma-cl">`Migrate` never resurrects a commitment the heir withdrew, swept or consumed, because
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L439"><a class="chroma-lnlinks" href="#L439">439</a></span><span class="chroma-cl">`Absorb` keeps the heir&#39;s own rows and tombstones. So a commitment is stranded only for
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L440"><a class="chroma-lnlinks" href="#L440">440</a></span><span class="chroma-cl">the blocks between `Pause` and the heir&#39;s deploy, and the heir realm&#39;s skeleton, with
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L441"><a class="chroma-lnlinks" href="#L441">441</a></span><span class="chroma-cl">the five calls, is copy-paste in `r/moul/affinity/README.md`. Its TTL keeps running
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L442"><a class="chroma-lnlinks" href="#L442">442</a></span><span class="chroma-cl">meanwhile: a pause longer than `CommitTTL` lets commitments expire unanswered, which is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L443"><a class="chroma-lnlinks" href="#L443">443</a></span><span class="chroma-cl">what a pause means for them.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L444"><a class="chroma-lnlinks" href="#L444">444</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L445"><a class="chroma-lnlinks" href="#L445">445</a></span><span class="chroma-cl">## The lineage map
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L446"><a class="chroma-lnlinks" href="#L446">446</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L447"><a class="chroma-lnlinks" href="#L447">447</a></span><span class="chroma-cl">`p/moul/lineage`: an ordered string map with a parent, a lifecycle and heirs, on a B+
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L448"><a class="chroma-lnlinks" href="#L448">448</a></span><span class="chroma-cl">tree, or on a cow tree when built with `Options{Snapshots: true}` (Snapshot and Pin
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L449"><a class="chroma-lnlinks" href="#L449">449</a></span><span class="chroma-cl">need the O(1) clone; every other map should not pay 4.4x for it). README in that
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L450"><a class="chroma-lnlinks" href="#L450">450</a></span><span class="chroma-cl">package; the decisions:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L451"><a class="chroma-lnlinks" href="#L451">451</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L452"><a class="chroma-lnlinks" href="#L452">452</a></span><span class="chroma-cl">```
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L453"><a class="chroma-lnlinks" href="#L453">453</a></span><span class="chroma-cl">        Pause(heir)               Freeze()
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L454"><a class="chroma-lnlinks" href="#L454">454</a></span><span class="chroma-cl">Live ---------------&gt; Paused     Live -----------&gt; Frozen (forever)
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L455"><a class="chroma-lnlinks" href="#L455">455</a></span><span class="chroma-cl">  ^                     |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L456"><a class="chroma-lnlinks" href="#L456">456</a></span><span class="chroma-cl">  +------ Resume() -----+  only until the heir has acted
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L457"><a class="chroma-lnlinks" href="#L457">457</a></span><span class="chroma-cl">```
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L458"><a class="chroma-lnlinks" href="#L458">458</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L459"><a class="chroma-lnlinks" href="#L459">459</a></span><span class="chroma-cl">- **Paused can return to Live, until the heir acts** (the lineage map). Once the heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L460"><a class="chroma-lnlinks" href="#L460">460</a></span><span class="chroma-cl">  has freed or migrated a row, the map is partly emptied and the heir holds the rest;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L461"><a class="chroma-lnlinks" href="#L461">461</a></span><span class="chroma-cl">  resuming would silently lose data, so it is refused. Freeze needs Live, so a map
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L462"><a class="chroma-lnlinks" href="#L462">462</a></span><span class="chroma-cl">  handed to an heir can only be frozen after a resume, which is only possible while the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L463"><a class="chroma-lnlinks" href="#L463">463</a></span><span class="chroma-cl">  heir did nothing. **The realms do not offer Resume** (round-4 review, High): an heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L464"><a class="chroma-lnlinks" href="#L464">464</a></span><span class="chroma-cl">  graph may take writes the moment it is named, before it migrates anything, and a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L465"><a class="chroma-lnlinks" href="#L465">465</a></span><span class="chroma-cl">  parent written again after a Resume had its later edges shadowed by the heir&#39;s older
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L466"><a class="chroma-lnlinks" href="#L466">466</a></span><span class="chroma-cl">  copies, for good once migrated (the reviewer&#39;s scenario: a veto in v1 after a resume
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L467"><a class="chroma-lnlinks" href="#L467">467</a></span><span class="chroma-cl">  vanished in the heir). So v1&#39;s and v2&#39;s `Pause` is one way; calling it again names
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L468"><a class="chroma-lnlinks" href="#L468">468</a></span><span class="chroma-cl">  another heir, only while the first has neither migrated nor registered, and the data
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L469"><a class="chroma-lnlinks" href="#L469">469</a></span><span class="chroma-cl">  never becomes writable in between.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L470"><a class="chroma-lnlinks" href="#L470">470</a></span><span class="chroma-cl">- **Detach** (round 4): an heir whose parent holds nothing at all becomes a root (one
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L471"><a class="chroma-lnlinks" href="#L471">471</a></span><span class="chroma-cl">  seek decides), so a read miss stops walking empty ancestors and successive heirs never
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L472"><a class="chroma-lnlinks" href="#L472">472</a></span><span class="chroma-cl">  reach `MaxDepth`. Followers that reparented onto it keep reading it.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L473"><a class="chroma-lnlinks" href="#L473">473</a></span><span class="chroma-cl">- **Views are live all the way** (round 4): `Map.View()` reads the map&#39;s current layer
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L474"><a class="chroma-lnlinks" href="#L474">474</a></span><span class="chroma-cl">  on every call, parent included, so a map built over a child follows that child&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L475"><a class="chroma-lnlinks" href="#L475">475</a></span><span class="chroma-cl">  `Reparent` or `Detach`. It used to copy the parent pointer, and a grandchild of a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L476"><a class="chroma-lnlinks" href="#L476">476</a></span><span class="chroma-cl">  reparented follower kept reading the emptying old parent.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L477"><a class="chroma-lnlinks" href="#L477">477</a></span><span class="chroma-cl">- **The heir&#39;s powers.** The lineage map offers two: `Free(key)` deletes one row, for
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L478"><a class="chroma-lnlinks" href="#L478">478</a></span><span class="chroma-cl">  maps whose rows stand alone. The graph&#39;s rows do not (an edge has an index twin and a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L479"><a class="chroma-lnlinks" href="#L479">479</a></span><span class="chroma-cl">  copy of its weight on the other side), so v1 exposes only Migrate (round 3: the heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L480"><a class="chroma-lnlinks" href="#L480">480</a></span><span class="chroma-cl">  filetest&#39;s Free had left a ghost in `In`). `Migrate(n)` hands over up
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L481"><a class="chroma-lnlinks" href="#L481">481</a></span><span class="chroma-cl">  to `MaxMigrate = 64` rows, lowest keys first, tombstones included, and deletes them
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L482"><a class="chroma-lnlinks" href="#L482">482</a></span><span class="chroma-cl">  in the same call; the heir `Absorb`s them in the same transaction (its own rows win;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L483"><a class="chroma-lnlinks" href="#L483">483</a></span><span class="chroma-cl">  a tombstone is kept only while its parent still has something to mask). The heir can
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L484"><a class="chroma-lnlinks" href="#L484">484</a></span><span class="chroma-cl">  never set a value in the parent. Calling `Migrate` until it returns nothing flattens
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L485"><a class="chroma-lnlinks" href="#L485">485</a></span><span class="chroma-cl">  a chain over several bounded transactions.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L486"><a class="chroma-lnlinks" href="#L486">486</a></span><span class="chroma-cl">- **Values are strings.** Values cross realms (Migrate, Snapshot), and a cross-realm
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L487"><a class="chroma-lnlinks" href="#L487">487</a></span><span class="chroma-cl">  pointer is a mutation handle (gno borrow rules); an immutable string is not.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L488"><a class="chroma-lnlinks" href="#L488">488</a></span><span class="chroma-cl">- **Reparent** (round 4): a FOLLOW map may swap its parent for a successor, with the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L489"><a class="chroma-lnlinks" href="#L489">489</a></span><span class="chroma-cl">  depth bound checked again. The map cannot know whether the new parent holds the same
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L490"><a class="chroma-lnlinks" href="#L490">490</a></span><span class="chroma-cl">  data, so the rule lives a layer up: `graph.Reparent` takes only a View for which
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L491"><a class="chroma-lnlinks" href="#L491">491</a></span><span class="chroma-cl">  `HeirOf(current parent)` holds, i.e. a graph built with `Options{Heir: true}`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L492"><a class="chroma-lnlinks" href="#L492">492</a></span><span class="chroma-cl">  directly over the very layer the child follows (an interface comparison of the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L493"><a class="chroma-lnlinks" href="#L493">493</a></span><span class="chroma-cl">  layer value, so a copy, a pin or a lookalike is refused).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L494"><a class="chroma-lnlinks" href="#L494">494</a></span><span class="chroma-cl">- **A FOLLOW tombstone hides a later parent re-add** (round 4, documented on `Delete`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L495"><a class="chroma-lnlinks" href="#L495">495</a></span><span class="chroma-cl">  and pinned by `TestFollowTombstoneHidesParentReAdd`): the child said &#34;not this key&#34;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L496"><a class="chroma-lnlinks" href="#L496">496</a></span><span class="chroma-cl">  and a newer parent write does not overrule it, just as a child value keeps winning.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L497"><a class="chroma-lnlinks" href="#L497">497</a></span><span class="chroma-cl">- **Depth bound**: `MaxDepth = 8` layers, checked at attach time. A miss reads through
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L498"><a class="chroma-lnlinks" href="#L498">498</a></span><span class="chroma-cl">  every layer, so it is the worst-case read multiplier.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L499"><a class="chroma-lnlinks" href="#L499">499</a></span><span class="chroma-cl">- **Reader is minimal**: `Get`, `Has`, `Iterate`, `ReverseIterate` over `[start, end)`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L500"><a class="chroma-lnlinks" href="#L500">500</a></span><span class="chroma-cl">  No `Size`: the merged size costs a full walk; `LocalSize` is cheap and offered.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L501"><a class="chroma-lnlinks" href="#L501">501</a></span><span class="chroma-cl">- **No API returns a `*Map`.** Views are value types with unexported fields and no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L502"><a class="chroma-lnlinks" href="#L502">502</a></span><span class="chroma-cl">  writing method, the shape gno&#39;s own guide asks for.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L503"><a class="chroma-lnlinks" href="#L503">503</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L504"><a class="chroma-lnlinks" href="#L504">504</a></span><span class="chroma-cl">### Measured: who gets the deposit back when the heir frees parent storage
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L505"><a class="chroma-lnlinks" href="#L505">505</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L506"><a class="chroma-lnlinks" href="#L506">506</a></span><span class="chroma-cl">`p/moul/lineage/testdata/heir_refund.txtar`, run on a real node (integration
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L507"><a class="chroma-lnlinks" href="#L507">507</a></span><span class="chroma-cl">harness) on master `4c8ca19` and again on the onyx tag `5cdbc25`. A third account
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L508"><a class="chroma-lnlinks" href="#L508">508</a></span><span class="chroma-cl">`payer` signs the heir&#39;s transactions; every fee is a flat 1,000,000 ugnot.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L509"><a class="chroma-lnlinks" href="#L509">509</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L510"><a class="chroma-lnlinks" href="#L510">510</a></span><span class="chroma-cl">| tx (signed by payer) | parent realm | heir realm | payer balance |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L511"><a class="chroma-lnlinks" href="#L511">511</a></span><span class="chroma-cl">|---|--:|--:|--:|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L512"><a class="chroma-lnlinks" href="#L512">512</a></span><span class="chroma-cl">| before | | | 100,000,000 |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L513"><a class="chroma-lnlinks" href="#L513">513</a></span><span class="chroma-cl">| heir `Free(k005)` | −2,079 B, refund 207,900 | | **99,207,900** (−fee +207,900) |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L514"><a class="chroma-lnlinks" href="#L514">514</a></span><span class="chroma-cl">| heir `Migrate(10)` | −21,109 B, refund 2,110,900 | +20,028 B, fee 2,002,800 | **98,316,000** (−fee +108,100) |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L515"><a class="chroma-lnlinks" href="#L515">515</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L516"><a class="chroma-lnlinks" href="#L516">516</a></span><span class="chroma-cl">So: **the signer of the transaction that frees the bytes receives the refund**, not
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L517"><a class="chroma-lnlinks" href="#L517">517</a></span><span class="chroma-cl">the heir realm and not the parent realm; a migration settles the net (parent refund
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L518"><a class="chroma-lnlinks" href="#L518">518</a></span><span class="chroma-cl">minus heir charge) to the signer, in one `STORAGE REFUND` line. Onyx: identical
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L519"><a class="chroma-lnlinks" href="#L519">519</a></span><span class="chroma-cl">except −2,075 B / 207,500 on the Free (its object encoding differs by 4 bytes).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L520"><a class="chroma-lnlinks" href="#L520">520</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L521"><a class="chroma-lnlinks" href="#L521">521</a></span><span class="chroma-cl">### Measured: may a child realm hold a reference to a clone the parent owns?
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L522"><a class="chroma-lnlinks" href="#L522">522</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L523"><a class="chroma-lnlinks" href="#L523">523</a></span><span class="chroma-cl">**Yes.** Same txtar: realm `holder` stores `parent.Pin()` (a Reader over an O(1) cow
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L524"><a class="chroma-lnlinks" href="#L524">524</a></span><span class="chroma-cl">clone whose nodes the parent owns) in a package variable, across transactions; the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L525"><a class="chroma-lnlinks" href="#L525">525</a></span><span class="chroma-cl">parent then overwrites every value and later migrates half its rows away, and the pin
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L526"><a class="chroma-lnlinks" href="#L526">526</a></span><span class="chroma-cl">still reads the old values. FOLLOW across realms works the same way (examples/scoped
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L527"><a class="chroma-lnlinks" href="#L527">527</a></span><span class="chroma-cl">keeps a View of v1 in its own state, tested).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L528"><a class="chroma-lnlinks" href="#L528">528</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L529"><a class="chroma-lnlinks" href="#L529">529</a></span><span class="chroma-cl">**But the bill lands on the parent.** Taking the pin charged the parent realm 741 B
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L530"><a class="chroma-lnlinks" href="#L530">530</a></span><span class="chroma-cl">(reference counts on its nodes), and the parent&#39;s next full overwrite grew it by
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L531"><a class="chroma-lnlinks" href="#L531">531</a></span><span class="chroma-cl">41,107 B instead of replacing in place: the pinned nodes stay alive, in the parent&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L532"><a class="chroma-lnlinks" href="#L532">532</a></span><span class="chroma-cl">storage, paid by whoever writes the parent next, and the parent has no way to release
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L533"><a class="chroma-lnlinks" href="#L533">533</a></span><span class="chroma-cl">a pin it does not hold. v1 first kept its snapshots inside itself (an id per pin,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L534"><a class="chroma-lnlinks" href="#L534">534</a></span><span class="chroma-cl">capped at 32); the round-1 review showed anyone could take all 32 slots, and the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L535"><a class="chroma-lnlinks" href="#L535">535</a></span><span class="chroma-cl">storage measurement showed every row paying 4.4x for the capability. So v1 has **no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L536"><a class="chroma-lnlinks" href="#L536">536</a></span><span class="chroma-cl">snapshots**: it is on a B+ tree, and `examples/snapshot` is a contest that runs its own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L537"><a class="chroma-lnlinks" href="#L537">537</a></span><span class="chroma-cl">snapshotting graph, takes a pin per round and drops pins past the last four, so only
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L538"><a class="chroma-lnlinks" href="#L538">538</a></span><span class="chroma-cl">the realm that snapshots pays for it. `Map.Pin` stays for realms that pin their own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L539"><a class="chroma-lnlinks" href="#L539">539</a></span><span class="chroma-cl">maps.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L540"><a class="chroma-lnlinks" href="#L540">540</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L541"><a class="chroma-lnlinks" href="#L541">541</a></span><span class="chroma-cl">## The three upgrade paths
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L542"><a class="chroma-lnlinks" href="#L542">542</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L543"><a class="chroma-lnlinks" href="#L543">543</a></span><span class="chroma-cl">| path | parent | child&#39;s power over it | data moves | tested in |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L544"><a class="chroma-lnlinks" href="#L544">544</a></span><span class="chroma-cl">|---|---|---|---|---|
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L545"><a class="chroma-lnlinks" href="#L545">545</a></span><span class="chroma-cl">| **Extend** (requirement 4) | v1 live, keeps receiving writes | none: v1 accepts base writes from the ONE realm its owner registered, attributed to the signer | never | `gen2/filetests/z_extend_filetest.gno` |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L546"><a class="chroma-lnlinks" href="#L546">546</a></span><span class="chroma-cl">| **Paused + heir** | v1 paused, names an heir | Migrate, and register its own reader (`SetHeirReader`) | row by row, bounded | `gen1/filetests/z_heir*.gno`, `z_stranger_cannot_migrate_filetest.gno`, `TestHeirReader` |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L547"><a class="chroma-lnlinks" href="#L547">547</a></span><span class="chroma-cl">| **Frozen + many heirs** | v1 frozen | none | never | `gen1/filetests/z_frozen*.gno` |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L548"><a class="chroma-lnlinks" href="#L548">548</a></span><span class="chroma-cl">| Follow | v1 live | none | never | `gen1/filetests/z_follow_vs_snapshot_filetest.gno`, `examples/scoped` tests |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L549"><a class="chroma-lnlinks" href="#L549">549</a></span><span class="chroma-cl">| Follow, then Reparent | v1 paused, heir registered | none: the follower moves itself, to that heir only | never (the heir took them) | `examples/scoped/filetests/z_reparent_filetest.gno`, `graph.TestReparent` |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L550"><a class="chroma-lnlinks" href="#L550">550</a></span><span class="chroma-cl">| v2 when v1 retires | v1 paused or frozen | none | v2&#39;s own rows, to v2&#39;s heir | `gen2/filetests/z_gen1_retires_filetest.gno`, `gen2.TestOwnLifecycle` |
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L551"><a class="chroma-lnlinks" href="#L551">551</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L552"><a class="chroma-lnlinks" href="#L552">552</a></span><span class="chroma-cl">### Paused v1: who moves, and how
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L553"><a class="chroma-lnlinks" href="#L553">553</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L554"><a class="chroma-lnlinks" href="#L554">554</a></span><span class="chroma-cl">1. The owner pauses v1 naming the heir realm. v1 refuses every write; the heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L555"><a class="chroma-lnlinks" href="#L555">555</a></span><span class="chroma-cl">   migrates rows in bounded batches into a graph built with `Options{Heir: true}` over
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L556"><a class="chroma-lnlinks" href="#L556">556</a></span><span class="chroma-cl">   `gen1.Reader()`, which reads the same answers before, during and after.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L557"><a class="chroma-lnlinks" href="#L557">557</a></span><span class="chroma-cl">2. The heir registers that graph&#39;s View in v1 (`SetHeirReader`): only the named heir,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L558"><a class="chroma-lnlinks" href="#L558">558</a></span><span class="chroma-cl">   only while paused, only once (a second heir graph would strand every follower that
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L559"><a class="chroma-lnlinks" href="#L559">559</a></span><span class="chroma-cl">   moved to the first), and only a View for which `HeirOf(gen1.Reader())` holds. The heir
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L560"><a class="chroma-lnlinks" href="#L560">560</a></span><span class="chroma-cl">   should take writes only from then on; v1 can no longer change by then anyway.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L561"><a class="chroma-lnlinks" href="#L561">561</a></span><span class="chroma-cl">3. Followers move with `graph.Reparent(gen1.HeirReader())`. examples/scoped exposes it
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L562"><a class="chroma-lnlinks" href="#L562">562</a></span><span class="chroma-cl">   as a permissionless `Reparent()`: the target is not a parameter, it is what v1&#39;s own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L563"><a class="chroma-lnlinks" href="#L563">563</a></span><span class="chroma-cl">   heir registered, and `graph.Reparent` checks the heir relation again.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L564"><a class="chroma-lnlinks" href="#L564">564</a></span><span class="chroma-cl">4. v2 reads edges from `gen1.HeirReader()` once registered, with no call at all, so its
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L565"><a class="chroma-lnlinks" href="#L565">565</a></span><span class="chroma-cl">   tags (keyed and stamped like the edges, which migrate unchanged) keep showing. Its
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L566"><a class="chroma-lnlinks" href="#L566">566</a></span><span class="chroma-cl">   base writes are refused while v1 is not live, with the heir&#39;s path in the message;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L567"><a class="chroma-lnlinks" href="#L567">567</a></span><span class="chroma-cl">   profiles, its own rows, stay writable. Its refusal names the heir as the place to
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L568"><a class="chroma-lnlinks" href="#L568">568</a></span><span class="chroma-cl">   write only once the heir has registered. v2 has the same exit for its own rows: owner
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L569"><a class="chroma-lnlinks" href="#L569">569</a></span><span class="chroma-cl">   `Pause(heir)` (one way), `Freeze`, heir-only `Migrate`, and `SetHeirExt` so its
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L570"><a class="chroma-lnlinks" href="#L570">570</a></span><span class="chroma-cl">   `Reader()` reads the heir&#39;s map once every row has left.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L571"><a class="chroma-lnlinks" href="#L571">571</a></span><span class="chroma-cl">5. When the migration is complete the heir may `Detach` and become a root.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L572"><a class="chroma-lnlinks" href="#L572">572</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L573"><a class="chroma-lnlinks" href="#L573">573</a></span><span class="chroma-cl">**The heir realm must be public**, measured: v1 stores a reference to the heir&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L574"><a class="chroma-lnlinks" href="#L574">574</a></span><span class="chroma-cl">graph, and gno refuses to persist an object of a private realm from another realm
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L575"><a class="chroma-lnlinks" href="#L575">575</a></span><span class="chroma-cl">(&#34;cannot persist object from the private realm&#34;). A private follower is fine: it only
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L576"><a class="chroma-lnlinks" href="#L576">576</a></span><span class="chroma-cl">holds a reference to the heir&#39;s objects.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L577"><a class="chroma-lnlinks" href="#L577">577</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L578"><a class="chroma-lnlinks" href="#L578">578</a></span><span class="chroma-cl">### Extend, and why OriginCaller is acceptable there and nowhere else
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L579"><a class="chroma-lnlinks" href="#L579">579</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L580"><a class="chroma-lnlinks" href="#L580">580</a></span><span class="chroma-cl">v2 calls `gen1.ExtSet(cross, scope, to, weight)`. v1 attributes the edge to
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L581"><a class="chroma-lnlinks" href="#L581">581</a></span><span class="chroma-cl">`OriginCaller()`, the transaction signer, which is the confused-deputy vector in
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L582"><a class="chroma-lnlinks" href="#L582">582</a></span><span class="chroma-cl">general. It is acceptable here because all three hold:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L583"><a class="chroma-lnlinks" href="#L583">583</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L584"><a class="chroma-lnlinks" href="#L584">584</a></span><span class="chroma-cl">1. only the realm the owner registered with `AllowExtension` reaches it, read off
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L585"><a class="chroma-lnlinks" href="#L585">585</a></span><span class="chroma-cl">   the crossing frame (`cur.Previous().PkgPath()`), so no other realm can;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L586"><a class="chroma-lnlinks" href="#L586">586</a></span><span class="chroma-cl">2. that realm was read before it was registered, and it refuses any caller that is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L587"><a class="chroma-lnlinks" href="#L587">587</a></span><span class="chroma-cl">   not a direct user call (`IsUserCall`), so the signer **is** its caller;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L588"><a class="chroma-lnlinks" href="#L588">588</a></span><span class="chroma-cl">3. there is no address parameter: an extension can only ever write the signer&#39;s own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L589"><a class="chroma-lnlinks" href="#L589">589</a></span><span class="chroma-cl">   edge.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L590"><a class="chroma-lnlinks" href="#L590">590</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L591"><a class="chroma-lnlinks" href="#L591">591</a></span><span class="chroma-cl">Revoking is `AllowExtension(&#34;&#34;)`.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L592"><a class="chroma-lnlinks" href="#L592">592</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L593"><a class="chroma-lnlinks" href="#L593">593</a></span><span class="chroma-cl">### What stays from `chain/runtime/unsafe`, and what went
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L594"><a class="chroma-lnlinks" href="#L594">594</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L595"><a class="chroma-lnlinks" href="#L595">595</a></span><span class="chroma-cl">gno&#39;s own AGENTS.md says: derive the caller from `cur.Previous()`, write no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L596"><a class="chroma-lnlinks" href="#L596">596</a></span><span class="chroma-cl">`cur.IsCurrent()` guard in a crossing function (the runtime makes `cur` current on
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L597"><a class="chroma-lnlinks" href="#L597">597</a></span><span class="chroma-cl">entry, so it is always true), and drop any `unsafe` import beside a `cur` parameter.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L598"><a class="chroma-lnlinks" href="#L598">598</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L599"><a class="chroma-lnlinks" href="#L599">599</a></span><span class="chroma-cl">- **`cur.IsCurrent()` guards: removed** from v1, v2 and examples/scoped. No test could
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L600"><a class="chroma-lnlinks" href="#L600">600</a></span><span class="chroma-cl">  make one fail, which is the point.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L601"><a class="chroma-lnlinks" href="#L601">601</a></span><span class="chroma-cl">- **`unsafe.OriginCaller()` stays in two places**, each needed for something
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L602"><a class="chroma-lnlinks" href="#L602">602</a></span><span class="chroma-cl">  `cur.Previous()` cannot answer:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L603"><a class="chroma-lnlinks" href="#L603">603</a></span><span class="chroma-cl">  1. `init`, to make the deployer the owner. init has no caller realm to read; the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L604"><a class="chroma-lnlinks" href="#L604">604</a></span><span class="chroma-cl">     signer of the MsgAddPackage is the only identity in the room, and reading it
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L605"><a class="chroma-lnlinks" href="#L605">605</a></span><span class="chroma-cl">     there means the same source owns itself on every chain it is published to.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L606"><a class="chroma-lnlinks" href="#L606">606</a></span><span class="chroma-cl">  2. `signer()`, the extension path above. Passing the user&#39;s address from v2 would
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L607"><a class="chroma-lnlinks" href="#L607">607</a></span><span class="chroma-cl">     work too, but then a buggy registered extension could write anybody&#39;s edges;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L608"><a class="chroma-lnlinks" href="#L608">608</a></span><span class="chroma-cl">     reading the signer limits it to the signer&#39;s own.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L609"><a class="chroma-lnlinks" href="#L609">609</a></span><span class="chroma-cl">- **Render links use a `realmPath` constant**, not `unsafe.CurrentRealm()`;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L610"><a class="chroma-lnlinks" href="#L610">610</a></span><span class="chroma-cl">  `tools/onyxbundle` rewrites the constant with every other quoted path.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L611"><a class="chroma-lnlinks" href="#L611">611</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L612"><a class="chroma-lnlinks" href="#L612">612</a></span><span class="chroma-cl">## Decisions taken without asking
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L613"><a class="chroma-lnlinks" href="#L613">613</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L614"><a class="chroma-lnlinks" href="#L614">614</a></span><span class="chroma-cl">1. **Paths.** Non-`x/` as the brief names them: `p/moul/lineage/v0`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L615"><a class="chroma-lnlinks" href="#L615">615</a></span><span class="chroma-cl">   `p/moul/affinity/v0`, `p/moul/affinity/graph/v0`. The realms are generations of one
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L616"><a class="chroma-lnlinks" href="#L616">616</a></span><span class="chroma-cl">   upgrade chain: `r/moul/affinity/gen1/v0` and `gen2/v0`. Round 3 moved them off the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L617"><a class="chroma-lnlinks" href="#L617">617</a></span><span class="chroma-cl">   first cut&#39;s `affinity/v1` and `affinity/v2`, where a version number doubled as the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L618"><a class="chroma-lnlinks" href="#L618">618</a></span><span class="chroma-cl">   generation and `gnopm bump` of generation 1 would have landed on generation 2&#39;s
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L619"><a class="chroma-lnlinks" href="#L619">619</a></span><span class="chroma-cl">   path. Prose still calls them v1 and v2. New packages start at v0, the repository rule.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L620"><a class="chroma-lnlinks" href="#L620">620</a></span><span class="chroma-cl">2. **Public realms.** v1, v2, examples/reader and examples/iface are public, each with
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L621"><a class="chroma-lnlinks" href="#L621">621</a></span><span class="chroma-cl">   its reason in gnomod.toml (imported by the next generation, by the filetests that
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L622"><a class="chroma-lnlinks" href="#L622">622</a></span><span class="chroma-cl">   prove cross-realm behaviour, or taking a Reader no transaction can carry). Measured:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L623"><a class="chroma-lnlinks" href="#L623">623</a></span><span class="chroma-cl">   a private realm &#34;is private and cannot be imported&#34;, filetests included.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L624"><a class="chroma-lnlinks" href="#L624">624</a></span><span class="chroma-cl">   examples/scoped and examples/snapshot stay private.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L625"><a class="chroma-lnlinks" href="#L625">625</a></span><span class="chroma-cl">3. **Owner = deployer**, read from `OriginCaller()` in `init`, the one moment it names
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L626"><a class="chroma-lnlinks" href="#L626">626</a></span><span class="chroma-cl">   only the MsgAddPackage signer, so the same source owns itself on onyx and on
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L627"><a class="chroma-lnlinks" href="#L627">627</a></span><span class="chroma-cl">   mainnet. Under `gno test` and in filetests init runs with no transaction and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L628"><a class="chroma-lnlinks" href="#L628">628</a></span><span class="chroma-cl">   OriginCaller is empty (measured); then the owner falls back to moul&#39;s address.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L629"><a class="chroma-lnlinks" href="#L629">629</a></span><span class="chroma-cl">4. **iface is stateless**: its Render documents; `Teams`/`RenderTeams` take the Reader
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L630"><a class="chroma-lnlinks" href="#L630">630</a></span><span class="chroma-cl">   as an argument. Storing another realm&#39;s Reader would need a `maketx run` to set it.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L631"><a class="chroma-lnlinks" href="#L631">631</a></span><span class="chroma-cl">5. **The bump cap protects the displaced person**, not the proposer: being bumped is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L632"><a class="chroma-lnlinks" href="#L632">632</a></span><span class="chroma-cl">   what you did not choose.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L633"><a class="chroma-lnlinks" href="#L633">633</a></span><span class="chroma-cl">6. **bptree by default, cow on request** (round 1, reversing the first cut). cow made
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L634"><a class="chroma-lnlinks" href="#L634">634</a></span><span class="chroma-cl">   Snapshot O(1) at 2,165 B a row; bptree is 492 B. Only a map built with
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L635"><a class="chroma-lnlinks" href="#L635">635</a></span><span class="chroma-cl">   `lineage.Options{Snapshots: true}` pays for the clone.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L636"><a class="chroma-lnlinks" href="#L636">636</a></span><span class="chroma-cl">7. **Onyx bundles** are written by `tools/onyxbundle` (`make onyx-bundle`): the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L637"><a class="chroma-lnlinks" href="#L637">637</a></span><span class="chroma-cl">   chain&#39;s own paths move to the signer&#39;s namespace, shared deps resolve from their
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L638"><a class="chroma-lnlinks" href="#L638">638</a></span><span class="chroma-cl">   gnomod.toml `[[deployment]]` record, max-deposit is 0.85 x 100 ugnot per source byte
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L639"><a class="chroma-lnlinks" href="#L639">639</a></span><span class="chroma-cl">   for a `p/` package and 3.0 x for a realm (loop 3: the round-4 refusals show realms
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L640"><a class="chroma-lnlinks" href="#L640">640</a></span><span class="chroma-cl">   storing 2.33-2.75 bytes per bundled source byte, not the ~1 the brief assumed, so 1.2
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L641"><a class="chroma-lnlinks" href="#L641">641</a></span><span class="chroma-cl">   would have refused gen1/v1 again), plus 1 GNOT, a call gets 30,000,000 gas, and any
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L642"><a class="chroma-lnlinks" href="#L642">642</a></span><span class="chroma-cl">   chain id but onyx-1 is refused.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L643"><a class="chroma-lnlinks" href="#L643">643</a></span><span class="chroma-cl">   Round 4: every path and function name in deploy.sh is single-quoted, a `-call`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L644"><a class="chroma-lnlinks" href="#L644">644</a></span><span class="chroma-cl">   function must be an exported identifier, and `-out` is replaced only when it holds
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L645"><a class="chroma-lnlinks" href="#L645">645</a></span><span class="chroma-cl">   the `.onyxbundle` marker this tool wrote (a deploy.sh alone is not proof).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L646"><a class="chroma-lnlinks" href="#L646">646</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L647"><a class="chroma-lnlinks" href="#L647">647</a></span><span class="chroma-cl">### Round 4
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L648"><a class="chroma-lnlinks" href="#L648">648</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L649"><a class="chroma-lnlinks" href="#L649">649</a></span><span class="chroma-cl">8. **`rich.Reader`, not `rich.Rich`**: the package name already says rich, and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L650"><a class="chroma-lnlinks" href="#L650">650</a></span><span class="chroma-cl">   `rich.Reader` reads as what it is, a Reader with more.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L651"><a class="chroma-lnlinks" href="#L651">651</a></span><span class="chroma-cl">9. **`Unmatch{A, B}` everywhere a match dissolves**, `Change.Unmatched` included, not
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L652"><a class="chroma-lnlinks" href="#L652">652</a></span><span class="chroma-cl">   only `Outcome`: one shape for the one event (`Unmatched{a,b}`), so a realm emits both
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L653"><a class="chroma-lnlinks" href="#L653">653</a></span><span class="chroma-cl">   with the same loop.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L654"><a class="chroma-lnlinks" href="#L654">654</a></span><span class="chroma-cl">10. **The Reparent rule is &#34;the heir the parent registered&#34;**, enforced twice: v1
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L655"><a class="chroma-lnlinks" href="#L655">655</a></span><span class="chroma-cl">    accepts a reader only from its named heir&#39;s own frame and only if `HeirOf` holds,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L656"><a class="chroma-lnlinks" href="#L656">656</a></span><span class="chroma-cl">    and `graph.Reparent` checks `HeirOf` against the child&#39;s own parent again. Because
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L657"><a class="chroma-lnlinks" href="#L657">657</a></span><span class="chroma-cl">    the target comes from v1 and is verified, examples/scoped&#39;s `Reparent()` takes no
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L658"><a class="chroma-lnlinks" href="#L658">658</a></span><span class="chroma-cl">    argument and needs no owner.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L659"><a class="chroma-lnlinks" href="#L659">659</a></span><span class="chroma-cl">11. **v2 follows the heir by reading, not by state**: `base()` returns
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L660"><a class="chroma-lnlinks" href="#L660">660</a></span><span class="chroma-cl">    `gen1.HeirReader()` when set. Nothing to call, nothing to get wrong, nothing stored.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L661"><a class="chroma-lnlinks" href="#L661">661</a></span><span class="chroma-cl">12. **examples/scoped is public now.** It was private so it could be redeployed over
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L662"><a class="chroma-lnlinks" href="#L662">662</a></span><span class="chroma-cl">    the heir; Reparent removed that reason, a redeploy would wipe its users&#39; `example:`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L663"><a class="chroma-lnlinks" href="#L663">663</a></span><span class="chroma-cl">    edges, and the end-to-end Reparent filetest has to import it next to a public heir.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L664"><a class="chroma-lnlinks" href="#L664">664</a></span><span class="chroma-cl">13. **Page sections are separate functions**, so v2 puts its profile under the header
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L665"><a class="chroma-lnlinks" href="#L665">665</a></span><span class="chroma-cl">    and its tagged Declared table in place of the plain one, instead of appending a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L666"><a class="chroma-lnlinks" href="#L666">666</a></span><span class="chroma-cl">    second page below the first.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L667"><a class="chroma-lnlinks" href="#L667">667</a></span><span class="chroma-cl">14. **Renamed after round 4**: `gen1/filetests/z_stranger_free_filetest.gno` is now
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L668"><a class="chroma-lnlinks" href="#L668">668</a></span><span class="chroma-cl">    `z_stranger_cannot_migrate_filetest.gno` (round-3 item 12: it tests that a stranger
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L669"><a class="chroma-lnlinks" href="#L669">669</a></span><span class="chroma-cl">    cannot `Migrate`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L670"><a class="chroma-lnlinks" href="#L670">670</a></span><span class="chroma-cl">15. **The review&#39;s leftovers, decided**: page links render only a lowercase
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L671"><a class="chroma-lnlinks" href="#L671">671</a></span><span class="chroma-cl">    alphanumeric address as a link (a foreign Reader can return anything), and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L672"><a class="chroma-lnlinks" href="#L672">672</a></span><span class="chroma-cl">    onyxbundle replaces control characters in the `#` lines of deploy.sh.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L673"><a class="chroma-lnlinks" href="#L673">673</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L674"><a class="chroma-lnlinks" href="#L674">674</a></span><span class="chroma-cl">### 2026-12-11, rule C and the web app
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L675"><a class="chroma-lnlinks" href="#L675">675</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L676"><a class="chroma-lnlinks" href="#L676">676</a></span><span class="chroma-cl">16. **A match glues at any score.** Rule C names ties; a match is both people asking to
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L677"><a class="chroma-lnlinks" href="#L677">677</a></span><span class="chroma-cl">    sit together (&#34;Pair me for sure&#34; in the teams Render), so it keeps gluing whatever
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L678"><a class="chroma-lnlinks" href="#L678">678</a></span><span class="chroma-cl">    its mutual. The cost: a weak match can still leave a team short, which only the two
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L679"><a class="chroma-lnlinks" href="#L679">679</a></span><span class="chroma-cl">    people who proposed it can cause.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L680"><a class="chroma-lnlinks" href="#L680">680</a></span><span class="chroma-cl">17. **iface returns `teams.Team`** (with `Matched`) instead of its own type: one shape
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L681"><a class="chroma-lnlinks" href="#L681">681</a></span><span class="chroma-cl">    for one builder. iface is not on mainnet, so its signature is still free.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L682"><a class="chroma-lnlinks" href="#L682">682</a></span><span class="chroma-cl">18. **iface now reads the global scope as a fallback** like examples/teams, since the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L683"><a class="chroma-lnlinks" href="#L683">683</a></span><span class="chroma-cl">    library does; a caller passing `&#34;&#34;` sees no difference.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L684"><a class="chroma-lnlinks" href="#L684">684</a></span><span class="chroma-cl">19. **The library&#39;s import is aliased `builder`** in examples/teams: a realm named
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L685"><a class="chroma-lnlinks" href="#L685">685</a></span><span class="chroma-cl">    `teams` importing a package named `teams` compiles, and reads like a recursion.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L686"><a class="chroma-lnlinks" href="#L686">686</a></span><span class="chroma-cl">20. **The web app reads onyx-1 only**, the one chain the affinity packages are live on;
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L687"><a class="chroma-lnlinks" href="#L687">687</a></span><span class="chroma-cl">    its card points there (`?net=onyx`) and its Render, Functions and Source tabs read
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L688"><a class="chroma-lnlinks" href="#L688">688</a></span><span class="chroma-cl">    the live `gen1/v1` path (`onchain` in `web/apps/index.js`). One gen2 address page
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L689"><a class="chroma-lnlinks" href="#L689">689</a></span><span class="chroma-cl">    per person (`vm/qrender`) is the whole read: profile, mutual ties, clusters,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L690"><a class="chroma-lnlinks" href="#L690">690</a></span><span class="chroma-cl">    suggestions, matches, declared and declared about, so a crawl costs one call per
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L691"><a class="chroma-lnlinks" href="#L691">691</a></span><span class="chroma-cl">    person, capped at 40.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L692"><a class="chroma-lnlinks" href="#L692">692</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L693"><a class="chroma-lnlinks" href="#L693">693</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L694"><a class="chroma-lnlinks" href="#L694">694</a></span><span class="chroma-cl">## Limits, said plainly
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L695"><a class="chroma-lnlinks" href="#L695">695</a></span><span class="chroma-cl">
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L696"><a class="chroma-lnlinks" href="#L696">696</a></span><span class="chroma-cl">- Clusters are approximate and lag until touched, and a cluster&#39;s total lags its
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L697"><a class="chroma-lnlinks" href="#L697">697</a></span><span class="chroma-cl">  members&#39; decay until they act. There is no member list per cluster (it would be an
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L698"><a class="chroma-lnlinks" href="#L698">698</a></span><span class="chroma-cl">  unbounded index); `Cluster(a)` is a label.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L699"><a class="chroma-lnlinks" href="#L699">699</a></span><span class="chroma-cl">- `In` is unranked: anybody can add an in-edge to anybody, so it pages in address
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L700"><a class="chroma-lnlinks" href="#L700">700</a></span><span class="chroma-cl">  order (`after`) instead.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L701"><a class="chroma-lnlinks" href="#L701">701</a></span><span class="chroma-cl">- A child graph needs a `graph.View` parent; a foreign `affinity.Reader` can be read
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L702"><a class="chroma-lnlinks" href="#L702">702</a></span><span class="chroma-cl">  and composed, not layered over.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L703"><a class="chroma-lnlinks" href="#L703">703</a></span><span class="chroma-cl">- A child&#39;s own scopes start empty: it does not inherit v1&#39;s rows there (that is
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L704"><a class="chroma-lnlinks" href="#L704">704</a></span><span class="chroma-cl">  what makes them consistent). It inherits every other scope live.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L705"><a class="chroma-lnlinks" href="#L705">705</a></span><span class="chroma-cl">- A pin of a non-root layer pins that layer only; pin a root for a frozen view.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L706"><a class="chroma-lnlinks" href="#L706">706</a></span><span class="chroma-cl">- Paused v1 loses data for its own readers as the heir migrates, and mid-migration
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L707"><a class="chroma-lnlinks" href="#L707">707</a></span><span class="chroma-cl">  its rows are partly gone (`i/` before `o/` before `u/`), so v1&#39;s answers are
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L708"><a class="chroma-lnlinks" href="#L708">708</a></span><span class="chroma-cl">  inconsistent until it is empty: that is what retiring means. Consumers move to the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L709"><a class="chroma-lnlinks" href="#L709">709</a></span><span class="chroma-cl">  heir, which reads the same answers before and after (tested).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L710"><a class="chroma-lnlinks" href="#L710">710</a></span><span class="chroma-cl">- An heir built with `Options{Heir: true}` takes its parent&#39;s prefix exactly
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L711"><a class="chroma-lnlinks" href="#L711">711</a></span><span class="chroma-cl">  (round 4). Round 3 accepted a narrower one: `NewChild(&#34;x:&#34;, v1, {Heir: true})`, then
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L712"><a class="chroma-lnlinks" href="#L712">712</a></span><span class="chroma-cl">  v1&#39;s `Migrate` deleted every row and `Absorb` kept only `x:`, and the rest was gone.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L713"><a class="chroma-lnlinks" href="#L713">713</a></span><span class="chroma-cl">  Now `NewChild` refuses it, and `Absorb` refuses a whole batch holding any row
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L714"><a class="chroma-lnlinks" href="#L714">714</a></span><span class="chroma-cl">  outside its prefix, so the realm&#39;s panic reverts the `Migrate` that handed it over
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L715"><a class="chroma-lnlinks" href="#L715">715</a></span><span class="chroma-cl">  (`TestHeirTakesItsParentsPrefixExactly`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L716"><a class="chroma-lnlinks" href="#L716">716</a></span><span class="chroma-cl">- A child that follows a paused v1 loses the global rows as they migrate, until it
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L717"><a class="chroma-lnlinks" href="#L717">717</a></span><span class="chroma-cl">  reparents onto the heir; it can only do so once the heir has registered its reader.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L718"><a class="chroma-lnlinks" href="#L718">718</a></span><span class="chroma-cl">  A child of a frozen v1 never needs to move.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L719"><a class="chroma-lnlinks" href="#L719">719</a></span><span class="chroma-cl">- **One succession per registry.** v1&#39;s `HeirReader` names one heir, once. When that
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L720"><a class="chroma-lnlinks" href="#L720">720</a></span><span class="chroma-cl">  heir retires in turn, its followers move again only if the heir offers the same
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L721"><a class="chroma-lnlinks" href="#L721">721</a></span><span class="chroma-cl">  registry (v2 and examples/scoped read v1&#39;s alone, and would need a successor). Each
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L722"><a class="chroma-lnlinks" href="#L722">722</a></span><span class="chroma-cl">  heir generation should expose `SetHeirReader`/`HeirReader` like v1.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L723"><a class="chroma-lnlinks" href="#L723">723</a></span><span class="chroma-cl">- **The upgrade path is typed on `graph/v0`** (round-4 review, kept): `Reader()`,
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L724"><a class="chroma-lnlinks" href="#L724">724</a></span><span class="chroma-cl">  `HeirReader()` and `SetHeirReader` take and return `graph.View` of v0, and `HeirOf`
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L725"><a class="chroma-lnlinks" href="#L725">725</a></span><span class="chroma-cl">  compares v0&#39;s own fields, so an heir must build on `graph/v0`; a fixed `graph/v1` can
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L726"><a class="chroma-lnlinks" href="#L726">726</a></span><span class="chroma-cl">  read v1&#39;s rows only through a v0 heir. Inherent: `graph.NewChild` takes its own
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L727"><a class="chroma-lnlinks" href="#L727">727</a></span><span class="chroma-cl">  package&#39;s View, and verifying an heir needs fields only that package sees. Typing the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L728"><a class="chroma-lnlinks" href="#L728">728</a></span><span class="chroma-cl">  registry as `lineage.Reader` would loosen the type and lose the verification.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L729"><a class="chroma-lnlinks" href="#L729">729</a></span><span class="chroma-cl">- An heir&#39;s tombstones over inherited rows it removed stay after the parent is empty
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L730"><a class="chroma-lnlinks" href="#L730">730</a></span><span class="chroma-cl">  (deposit only, reads are right); `Detach` makes them inert, not free.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L731"><a class="chroma-lnlinks" href="#L731">731</a></span><span class="chroma-cl">- Addresses are lowercase bech32 only (`graph.ValidAddress`): bech32 also accepts the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L732"><a class="chroma-lnlinks" href="#L732">732</a></span><span class="chroma-cl">  all-uppercase spelling, which would have been a second identity.
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L733"><a class="chroma-lnlinks" href="#L733">733</a></span><span class="chroma-cl">- **Tags, the accepted behaviour.** A tag row carries the height and weight of the edge
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L734"><a class="chroma-lnlinks" href="#L734">734</a></span><span class="chroma-cl">  it was written for, and is shown only while the edge still has both. An edge removed
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L735"><a class="chroma-lnlinks" href="#L735">735</a></span><span class="chroma-cl">  or rewritten through v1 directly therefore drops its tags from every read, and a
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L736"><a class="chroma-lnlinks" href="#L736">736</a></span><span class="chroma-cl">  re-declaration does not pick them back up, except in one case: removed and declared
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L737"><a class="chroma-lnlinks" href="#L737">737</a></span><span class="chroma-cl">  again with the very same weight in the very same block, which is indistinguishable
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L738"><a class="chroma-lnlinks" href="#L738">738</a></span><span class="chroma-cl">  from the original and keeps them. Accepted: it needs the same person to restore the
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L739"><a class="chroma-lnlinks" href="#L739">739</a></span><span class="chroma-cl">  same edge inside one block. The orphaned tag row itself stays in v2&#39;s storage until
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L740"><a class="chroma-lnlinks" href="#L740">740</a></span><span class="chroma-cl">  its author writes that edge through v2 again or v2 migrates it; reads never walk it
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L741"><a class="chroma-lnlinks" href="#L741">741</a></span><span class="chroma-cl">  (`OutTagged` reads `Out`, then one tag row per edge returned, round 4:
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L742"><a class="chroma-lnlinks" href="#L742">742</a></span><span class="chroma-cl">  `TestOutTaggedIgnoresStaleTagRows`).
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L743"><a class="chroma-lnlinks" href="#L743">743</a></span><span class="chroma-cl">- The address page is `p/moul/affinity/page`, a pure library (round 4), so gen2 and
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L744"><a class="chroma-lnlinks" href="#L744">744</a></span><span class="chroma-cl">  examples/scoped no longer import v1 to render, and a layout fix is a new version of
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L745"><a class="chroma-lnlinks" href="#L745">745</a></span><span class="chroma-cl">  `page`. A realm still renders with the version it was published with: v1&#39;s own page
+</span></span><span class="chroma-line"><span class="chroma-ln" id="L746"><a class="chroma-lnlinks" href="#L746">746</a></span><span class="chroma-cl">  changes only with a successor or a redeploy of a private realm.
+</span></span></code></pre></div>
+</md-renderer>
+ </section>
+  </main>
+  
+<footer class="b-footer">
+  <nav class="c-center c-view-grid">
+    <a class="logo" href="../../../../../../index.html">
+<svg class="b-logo" viewBox="0 0 116 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_210_682)">
+    <path
+      d="M15.7782 18.1953C15.5729 17.4557 15.1344 16.8048 14.5394 16.3075C14.3097 16.1152 14.0591 15.9332 13.7854 15.7636C13.5534 15.6191 13.261 15.8319 13.3283 16.0936L13.493 16.7331C13.7018 17.5456 12.8133 18.2044 12.0732 17.7868L10.0838 16.6648C8.77648 15.9275 7.16872 15.9275 5.8614 16.6648L3.872 17.7868C3.13192 18.2044 2.24336 17.5444 2.45216 16.7331L2.62152 16.0754C2.6888 15.8148 2.39764 15.602 2.16564 15.7454C1.86172 15.932 1.58564 16.1346 1.33508 16.3474C0.749278 16.8458 0.342118 17.5149 0.151878 18.2522L0.144918 18.2795C-0.338802 20.1639 0.412879 22.145 2.03456 23.2612L7.05736 26.717C7.6072 27.0948 8.33916 27.0948 8.889 26.717L13.9118 23.2612C15.5578 22.129 16.3072 20.1047 15.7782 18.1965V18.1953Z"
+      class="beard"></path>
+    <path
+      d="M15.5711 14.0394C15.1326 10.4459 13.3358 6.84558 11.5981 4.08732L14.1803 1.55437C14.7649 0.980866 14.3508 0 13.5237 0H7.96265C7.53345 0 7.10309 0.185477 6.81309 0.555293C4.85501 3.05525 1.02121 8.55584 0.351893 14.0394C0.291573 14.5389 0.888973 14.845 1.27177 14.5105C2.60809 13.343 4.69261 12.5078 7.96149 12.5078C11.2304 12.5078 13.3137 13.3441 14.6512 14.5105C15.034 14.845 15.6314 14.5378 15.5711 14.0394Z"
+      class="hat"></path>
+    <path
+      d="M22.1331 22.9892L23.7188 20.5064C24.8034 21.6522 26.2499 22.1153 27.918 22.1153C29.5861 22.1153 31.6451 21.4064 31.6451 18.7324V17.45C30.5883 18.7597 29.1418 19.4959 27.4737 19.4959C24.1364 19.4959 21.5508 17.2042 21.5508 12.8119C21.5508 8.41962 24.0819 6.10059 27.4737 6.10059C29.0873 6.10059 30.5605 6.75488 31.6451 8.11921V6.4283H35.1773V18.7312C35.1773 23.7232 31.2287 24.951 27.9192 24.951C25.6386 24.951 23.8313 24.4332 22.1343 22.987V22.9892H22.1331ZM31.6439 14.9409V10.6579C31.0315 9.8124 29.7531 9.18428 28.6129 9.18428C26.5829 9.18428 25.192 10.5486 25.192 12.813C25.192 15.0774 26.5829 16.4418 28.6129 16.4418C29.7531 16.4418 31.0326 15.7875 31.6439 14.9409Z"
+      fill="currentColor"></path>
+    <path
+      d="M46.09 19.6061V11.6408C46.09 9.81338 45.1168 9.18526 43.6146 9.18526C42.2237 9.18526 41.167 9.94879 40.5556 10.7135V19.6073H37.0234V6.42928H40.5556V8.12019C41.4175 7.13819 43.0868 6.10156 45.256 6.10156C48.2314 6.10156 49.65 7.73786 49.65 10.3027V19.605H46.09V19.6061Z"
+      fill="currentColor"></path>
+    <path
+      d="M50.8945 13.0039C50.8945 9.26703 53.5637 6.10254 57.9856 6.10254C62.4075 6.10254 65.1045 9.26703 65.1045 13.0039C65.1045 16.7407 62.4354 19.9325 57.9856 19.9325C53.5359 19.9325 50.8945 16.7407 50.8945 13.0039ZM61.4343 13.0039C61.4343 10.9579 60.2105 9.1851 57.9856 9.1851C55.7607 9.1851 54.5648 10.9579 54.5648 13.0039C54.5648 15.0498 55.7886 16.85 57.9856 16.85C60.1827 16.85 61.4343 15.0771 61.4343 13.0039Z"
+      fill="currentColor"></path>
+    <path
+      d="M65.5859 18.3778C65.5859 17.5597 66.2808 16.877 67.116 16.877C67.9512 16.877 68.646 17.5586 68.646 18.3778C68.646 19.1971 67.9512 19.8787 67.116 19.8787C66.2808 19.8787 65.5859 19.1971 65.5859 18.3778Z"
+      fill="currentColor"></path>
+    <path
+      d="M70.2188 16.8503V1.41016H72.3044V16.4145C72.3044 17.3965 72.7499 18.1054 73.6674 18.1054C74.2509 18.1054 74.8077 17.8323 75.0583 17.533L75.6974 19.0885C75.1418 19.5789 74.418 19.934 73.1942 19.934C71.2198 19.934 70.2188 18.8154 70.2188 16.8514V16.8503Z"
+      fill="currentColor"></path>
+    <path
+      d="M86.4924 19.6058V17.6418C85.4913 18.9788 83.8511 19.9335 81.9591 19.9335C78.4548 19.9335 75.9805 17.3152 75.9805 13.0322C75.9805 8.74912 78.4559 6.10352 81.9591 6.10352C83.7664 6.10352 85.4078 6.97628 86.4924 8.42255V6.43123H88.5781V19.6069H86.4924V19.6058ZM86.4924 16.0043V10.0577C85.7697 8.91184 84.1283 7.92984 82.4881 7.92984C79.7632 7.92984 78.1497 10.1123 78.1497 13.031C78.1497 15.9497 79.7632 18.1049 82.4881 18.1049C84.1283 18.1049 85.7697 17.1502 86.4924 16.0043Z"
+      fill="currentColor"></path>
+    <path
+      d="M99.8706 19.6061V10.9854C99.8706 8.63907 98.6468 7.93016 96.8395 7.93016C95.1993 7.93016 93.6692 8.91217 92.863 9.9761V19.6061H90.7773V6.42928H92.863V8.33867C93.8084 7.22011 95.6435 6.10156 97.6735 6.10156C100.454 6.10156 101.928 7.49321 101.928 10.3573V19.605H99.8706V19.6061Z"
+      fill="currentColor"></path>
+    <path
+      d="M113.914 19.6063V17.6422C112.913 18.9793 111.273 19.934 109.381 19.934C105.877 19.934 103.402 17.3157 103.402 13.0326C103.402 8.74959 105.878 6.10398 109.381 6.10398C111.188 6.10398 112.83 6.97674 113.914 8.42301V1.41016H116V19.6063H113.914ZM113.914 16.0048V10.0582C113.192 8.91231 111.55 7.9303 109.91 7.9303C107.185 7.9303 105.572 10.1128 105.572 13.0315C105.572 15.9502 107.185 18.1054 109.91 18.1054C111.55 18.1054 113.192 17.1507 113.914 16.0048Z"
+      fill="currentColor"></path>
+  </g>
+  <defs>
+    <clipPath id="clip0_210_682">
+      <rect width="116" height="27" fill="white"></rect>
+    </clipPath>
+  </defs>
+</svg>
+</a>
+    <div class="nav-primary">
+      
+      <ul aria-label="Footer navigation">
+        
+        <li><a href="https://gno.land/about">About</a></li>
+        
+        <li><a href="https://docs.gno.land/" data-outbound="docs">Docs</a></li>
+        
+        <li><a href="https://mcp.gno.dev" data-outbound="gnomcp">Build with AI</a></li>
+        
+        <li><a href="https://faucet.gno.land/" data-outbound="faucet">Faucet</a></li>
+        
+        <li><a href="https://gno.land/r/gnoland/blog">Blog</a></li>
+        
+        <li><a href="https://status.gno.land/" data-outbound="status">Status</a></li>
+        
+      </ul>
+      
+      
+      <ul class="nav-social" aria-label="Social media">
+        
+        <li><a href="https://github.com/gnolang/gno" data-outbound="github">GitHub</a></li>
+        
+        <li><a href="https://twitter.com/_gnoland" data-outbound="twitter">Twitter</a></li>
+        
+        <li><a href="https://discord.com/invite/gnoland" data-outbound="discord">Discord</a></li>
+        
+        <li><a href="https://gno.world/" data-outbound="gnoworld">gno.world</a></li>
+        
+        <li><a href="https://www.youtube.com/@_gnoland" data-outbound="youtube">YouTube</a></li>
+        
+      </ul>
+      
+    </div>
+    <div class="nav-theme">
+      <button type="button" class="b-btn c-inline" data-controller="theme" data-action="click->theme#toggle"
+        aria-label="Toggle theme" title="Toggle theme">
+        <svg data-theme-target="sun" class="u-hidden c-icon" aria-hidden="true">
+          <title>Light theme</title>
+          <use href="#ico-sun"></use>
+        </svg>
+        <svg data-theme-target="moon" class="u-hidden c-icon" aria-hidden="true">
+          <title>Dark theme</title>
+          <use href="#ico-moon"></use>
+        </svg>
+        <svg data-theme-target="system" class="c-icon" aria-hidden="true">
+          <title>System theme</title>
+          <use href="#ico-system"></use>
+        </svg>
+        <span class="nav-theme-label" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+  <div class="legal c-center">
+    <p>© 2026 NewTendermint, LLC. NewTendermint provides software and user interfaces for interacting with the Gno.land blockchain network. The Network is decentralized and not controlled by NewTendermint. By using this site or any official interface, you agree to the Network Interaction Terms (and any linked policies). Code and other copyrightable works published through Gno.land are made available under the Network License (GNO Network General Public License v6 or later), including the Strong Attribution additional terms, which require an Attribution Notice with an active hyperlink to the Attribution URL designated under the Attribution Policy maintained by NewTendermint for the Network. Do not submit code, content, or data unless you have sufficient rights to do so. On-chain activity is public and may be copied, indexed, and displayed by others. THE SITE AND INTERFACES ARE PROVIDED “AS IS” WITHOUT WARRANTY.</p>
+    <nav aria-label="Legal">
+      
+      <a href="https://github.com/gnolang/gno/blob/master/LICENSE.md" data-outbound="github">Gno GPL License</a>
+      
+      <a href="https://github.com/gnolang/gno/blob/master/TERMS.md" data-outbound="github">Gno.land Network Interaction Terms</a>
+      
+      <a href="https://github.com/gnolang/gno/blob/master/CLA.md" data-outbound="github">Gno.land Contributor License Agreement</a>
+      
+    </nav>
+  </div>
+</footer>
+
+
+<script type="module" src="../../../../../../public/js/controller.js?v=142c8c6b910f"></script>
+<script type="module" src="../../../../../../public/js/index.js?v=142c8c6b910f"></script></body>
+
+</html>

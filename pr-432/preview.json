@@ -1,0 +1,122 @@
+{
+  "mode": "pr",
+  "changed": [
+    "gno.land/r/moul/affinity/examples/events/v0",
+    "gno.land/r/moul/affinity/examples/iface/v0",
+    "gno.land/r/moul/affinity/examples/reader/v0",
+    "gno.land/r/moul/affinity/examples/scoped/v0",
+    "gno.land/r/moul/affinity/examples/snapshot/v0",
+    "gno.land/r/moul/affinity/examples/teams/v0",
+    "gno.land/r/moul/affinity/gen1/v0",
+    "gno.land/r/moul/affinity/gen2/v0",
+    "gno.land/p/moul/affinity/graph/v0",
+    "gno.land/p/moul/affinity/page/v0",
+    "gno.land/p/moul/affinity/rich/v0",
+    "gno.land/p/moul/affinity/teams/v0",
+    "gno.land/p/moul/affinity/v0",
+    "gno.land/p/moul/lineage/v0"
+  ],
+  "paths": [
+    "gno.land/r/moul/affinity/examples/events/v0",
+    "gno.land/r/moul/affinity/examples/iface/v0",
+    "gno.land/r/moul/affinity/examples/reader/v0",
+    "gno.land/r/moul/affinity/examples/scoped/v0",
+    "gno.land/r/moul/affinity/examples/snapshot/v0",
+    "gno.land/r/moul/affinity/examples/teams/v0",
+    "gno.land/r/moul/affinity/gen1/v0",
+    "gno.land/r/moul/affinity/gen2/v0",
+    "gno.land/p/moul/affinity/graph/v0",
+    "gno.land/p/moul/affinity/page/v0",
+    "gno.land/p/moul/affinity/rich/v0",
+    "gno.land/p/moul/affinity/teams/v0",
+    "gno.land/p/moul/affinity/v0",
+    "gno.land/p/moul/lineage/v0"
+  ],
+  "changed_files": {
+    "gno.land/p/moul/affinity/graph/v0": [
+      "graph.gno",
+      "keys.gno",
+      "lifecycle.gno",
+      "mask.gno",
+      "match.gno",
+      "private.gno",
+      "rich.gno",
+      "view.gno"
+    ],
+    "gno.land/p/moul/affinity/page/v0": [
+      "page.gno"
+    ],
+    "gno.land/p/moul/affinity/rich/v0": [
+      "rich.gno"
+    ],
+    "gno.land/p/moul/affinity/teams/v0": [
+      "teams.gno"
+    ],
+    "gno.land/p/moul/affinity/v0": [
+      "affinity.gno"
+    ],
+    "gno.land/p/moul/lineage/v0": [
+      "join.gno",
+      "layer.gno",
+      "lineage.gno"
+    ],
+    "gno.land/r/moul/affinity/examples/events/v0": [
+      "events.gno"
+    ],
+    "gno.land/r/moul/affinity/examples/iface/v0": [
+      "iface.gno"
+    ],
+    "gno.land/r/moul/affinity/examples/reader/v0": [
+      "reader.gno"
+    ],
+    "gno.land/r/moul/affinity/examples/scoped/v0": [
+      "scoped.gno"
+    ],
+    "gno.land/r/moul/affinity/examples/snapshot/v0": [
+      "snapshot.gno"
+    ],
+    "gno.land/r/moul/affinity/examples/teams/v0": [
+      "teams.gno"
+    ],
+    "gno.land/r/moul/affinity/gen1/v0": [
+      "affinity.gno",
+      "private.gno",
+      "render.gno"
+    ],
+    "gno.land/r/moul/affinity/gen2/v0": [
+      "affinity.gno",
+      "render.gno"
+    ]
+  },
+  "new": [
+    "gno.land/p/moul/affinity/graph/v0",
+    "gno.land/p/moul/affinity/page/v0",
+    "gno.land/p/moul/affinity/rich/v0",
+    "gno.land/p/moul/affinity/teams/v0",
+    "gno.land/p/moul/affinity/v0",
+    "gno.land/p/moul/lineage/v0",
+    "gno.land/r/moul/affinity/examples/events/v0",
+    "gno.land/r/moul/affinity/examples/iface/v0",
+    "gno.land/r/moul/affinity/examples/reader/v0",
+    "gno.land/r/moul/affinity/examples/scoped/v0",
+    "gno.land/r/moul/affinity/examples/snapshot/v0",
+    "gno.land/r/moul/affinity/examples/teams/v0",
+    "gno.land/r/moul/affinity/gen1/v0",
+    "gno.land/r/moul/affinity/gen2/v0"
+  ],
+  "pairs": [
+    {
+      "pkg": "gno.land/r/moul/affinity/examples/events/v0",
+      "after": "_shots/r-moul-affinity-examples-events-v0-68724d12-after.png",
+      "url": "r/moul/affinity/examples/events/v0/",
+      "new": true
+    },
+    {
+      "pkg": "gno.land/r/moul/affinity/examples/iface/v0",
+      "after": "_shots/r-moul-affinity-examples-iface-v0-fffef08c-after.png",
+      "url": "r/moul/affinity/examples/iface/v0/",
+      "new": true
+    }
+  ],
+  "pages": 94
+}
